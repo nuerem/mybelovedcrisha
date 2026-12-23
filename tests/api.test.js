@@ -14,6 +14,7 @@ let tmpDir;
 let server;
 let baseUrl;
 let store;
+let seedLetter;
 
 async function jsonRequest(pathname, options = {}) {
   const res = await fetch(`${baseUrl}${pathname}`, {
@@ -43,6 +44,7 @@ const sampleLetter = {
 };
 
 before(async () => {
+  seedLetter = JSON.parse(await fs.readFile(SEED_PATH, 'utf8'));
   tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'mbc-test-'));
   store = createStore({ filePath: path.join(tmpDir, 'store.json'), seedPath: SEED_PATH });
   const app = createApp({ store, adminKey: 'test-secret', distDir: path.join(tmpDir, 'no-dist') });
@@ -150,9 +152,11 @@ describe('API', () => {
     });
     assert.equal(res.status, 200);
     assert.equal(data.reset, true);
-    assert.equal(data.letter.kicker, 'My dearest Crisha,');
-    // Seed kicker differs from the saved override? The seed has a date line; confirm reset restored it.
-    assert.ok(data.letter.date.length > 0);
+    // Reset restores whatever is currently in content/letter.json.
+    assert.equal(data.letter.kicker, seedLetter.kicker);
+    assert.equal(data.letter.signature, seedLetter.signature);
+    assert.deepEqual(data.letter.paragraphs, seedLetter.paragraphs);
+    assert.equal(data.letter.date, seedLetter.date);
   });
 
   test('heart and open counters increment independently', async () => {

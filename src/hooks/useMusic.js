@@ -6,6 +6,16 @@ export const MUSIC_SHORT_TITLE = 'Silent Sanctuary · 14';
 
 let apiPromise = null;
 
+function restartFromStart(player) {
+  if (!player) return;
+  try {
+    player.seekTo(0, true);
+    player.playVideo();
+  } catch {
+    /* ignore */
+  }
+}
+
 function loadYouTubeApi() {
   if (typeof window === 'undefined') return Promise.reject(new Error('No browser window'));
   if (window.YT && typeof window.YT.Player === 'function') return Promise.resolve(window.YT);
@@ -109,20 +119,34 @@ export function useMusic() {
             const ENDED = YTState.ENDED ?? 0;
             const BUFFERING = YTState.BUFFERING ?? 3;
             if (event.data === PLAYING) {
-              setStatus('playing');
-              wantPlayRef.current = true;
+              if (wantPlayRef.current) {
+                setStatus('playing');
+              } else {
+                // The user paused while the song was still starting — keep it paused.
+                try {
+                  event.target.pauseVideo();
+                } catch {
+                  /* ignore */
+                }
+                setStatus((s) => (s === 'error' ? s : 'paused'));
+              }
             } else if (event.data === PAUSED) {
               setStatus((s) => (s === 'error' ? s : 'paused'));
-              wantPlayRef.current = false;
             } else if (event.data === BUFFERING) {
-              setStatus('buffering');
+              // Only show "on" while buffering if the user actually wants music.
+              if (wantPlayRef.current) setStatus('buffering');
             } else if (event.data === ENDED) {
-              // Safety net in case the loop parameter gets ignored.
-              try {
-                event.target.seekTo(0, true);
-                event.target.playVideo();
-              } catch {
-                /* ignore */
+              // Safety net in case the loop parameter gets ignored: start the song over.
+              if (wantPlayRef.current) {
+                restartFromStart(event.target);
+                window.setTimeout(() => {
+                  if (cancelled || !wantPlayRef.current) return;
+                  try {
+                    if (event.target.getPlayerState?.() === ENDED) event.target.playVideo();
+                  } catch {
+                    /* ignore */
+                  }
+                }, 350);
               }
             }
           },
@@ -135,6 +159,20 @@ export function useMusic() {
           },
         },
       });
+
+      // Watchdog: if the player ever stops at the end while the music should be on,
+      // loop it back to the beginning.
+      const loopGuard = window.setInterval(() => {
+        if (cancelled || !wantPlayRef.current) return;
+        const player = playerRef.current;
+        if (!player || typeof player.getPlayerState !== 'function') return;
+        try {
+          if (player.getPlayerState() === 0) restartFromStart(player);
+        } catch {
+          /* ignore */
+        }
+      }, 1000);
+      mount.__loopGuard = loopGuard;
     };
 
     loadYouTubeApi()
@@ -158,6 +196,7 @@ export function useMusic() {
         }
       }
       if (mountRef.current) {
+        if (mountRef.current.__loopGuard) window.clearInterval(mountRef.current.__loopGuard);
         try {
           mountRef.current.remove();
         } catch {
@@ -181,6 +220,8 @@ export function useMusic() {
 
   const pause = useCallback(() => {
     wantPlayRef.current = false;
+    // Flip the pill right away so a tap during buffering always feels responsive.
+    setStatus((s) => (s === 'error' ? s : 'paused'));
     const player = playerRef.current;
     if (!player || typeof player.pauseVideo !== 'function') return;
     try {
