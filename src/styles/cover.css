@@ -1,0 +1,1021 @@
+/* ============================================================
+   The cover: navy envelope, wax seal, stickers everywhere.
+   ============================================================ */
+
+.cover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(72px, 9.5vh, 96px) var(--page-gutter) clamp(20px, 4vh, 42px);
+  overflow: hidden;
+}
+
+.cover__deco {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+
+.cover__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 1000px;
+  text-align: center;
+}
+
+.cover__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  max-width: 92vw;
+  margin: 0 0 clamp(8px, 1.3vh, 16px);
+  padding: 0.55em 1.1em;
+  border: 1px solid rgba(188, 215, 255, 0.24);
+  border-radius: 999px;
+  background: rgba(13, 28, 61, 0.55);
+  color: var(--baby-blue);
+  font-family: var(--font-ui);
+  font-size: clamp(0.6rem, 0.95vw, 0.74rem);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  text-wrap: balance;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: fadeUp 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.cover__eyebrow-spark {
+  flex-shrink: 0;
+  width: 0.95em;
+  height: 0.95em;
+  color: var(--pink);
+}
+
+.cover__title {
+  margin: 0;
+  padding: 0 0.12em 0.12em;
+  color: var(--cream);
+  font-family: var(--font-headline);
+  font-size: clamp(3.15rem, 7.6vw, 6.6rem);
+  font-weight: 400;
+  line-height: 1.06;
+  text-wrap: balance;
+  text-shadow:
+    0 6px 30px rgba(2, 8, 24, 0.5),
+    0 0 52px rgba(188, 215, 255, 0.25);
+  animation: fadeUp 0.95s cubic-bezier(0.2, 0.7, 0.2, 1) 0.08s backwards;
+}
+
+.cover__sub {
+  margin: clamp(2px, 0.6vh, 8px) 0 0;
+  padding: 0 10px;
+  color: var(--baby-blue);
+  font-family: var(--font-hand);
+  font-size: clamp(1.1rem, 1.8vw, 1.42rem);
+  font-weight: 500;
+  line-height: 1.26;
+  opacity: 0.92;
+  text-wrap: balance;
+  animation: fadeUp 0.95s cubic-bezier(0.2, 0.7, 0.2, 1) 0.16s backwards;
+}
+
+/* ---------- floating stickers ---------- */
+
+.cover__sticker {
+  position: absolute;
+  z-index: 3;
+  height: auto;
+  pointer-events: none;
+  rotate: var(--rot, 0deg);
+  animation: floaty var(--dur, 6s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+
+.cover__deco .cover__sticker {
+  z-index: 3;
+}
+
+.cover__sticker--star {
+  top: 11%;
+  left: 13%;
+  width: clamp(50px, 5vw, 76px);
+  --rot: -12deg;
+  --dur: 5.4s;
+  --delay: -1s;
+}
+
+.cover__sticker--heart {
+  top: 8%;
+  right: 16%;
+  width: clamp(42px, 4.2vw, 62px);
+  --rot: 9deg;
+  --dur: 6.2s;
+  --delay: -2.2s;
+}
+
+.cover__sticker--bow {
+  right: 7%;
+  bottom: 7%;
+  width: clamp(64px, 6vw, 96px);
+  --rot: 8deg;
+  --dur: 6.8s;
+  --delay: -0.8s;
+}
+
+.cover__sticker--cloud {
+  left: 4%;
+  bottom: 5%;
+  width: clamp(96px, 9.5vw, 150px);
+  --rot: -3deg;
+  --dur: 8s;
+  --delay: -2s;
+}
+
+.cover__sticker--flower {
+  left: 19%;
+  bottom: 21%;
+  width: clamp(44px, 4.4vw, 68px);
+  --rot: -10deg;
+  --dur: 5.8s;
+  --delay: -1.7s;
+}
+
+.cover__sticker--moon {
+  top: 42%;
+  right: 3%;
+  width: clamp(64px, 6vw, 96px);
+  --rot: 8deg;
+  --dur: 6.6s;
+  --delay: -3.4s;
+}
+
+.cover__sticker--envelope {
+  right: 20%;
+  bottom: 24%;
+  width: clamp(54px, 5vw, 80px);
+  --rot: -9deg;
+  --dur: 5.6s;
+  --delay: -2.6s;
+}
+
+.cover__sticker--sparkle-a {
+  top: 25%;
+  left: 23%;
+  width: 26px;
+  --rot: 10deg;
+  --dur: 4.4s;
+  --delay: -0.4s;
+  opacity: 0.9;
+}
+
+.cover__sticker--sparkle-b {
+  top: 22%;
+  right: 23%;
+  width: 22px;
+  --rot: -14deg;
+  --dur: 5.1s;
+  --delay: -1.6s;
+  opacity: 0.82;
+}
+
+.cover__sticker--sparkle-c {
+  top: 58%;
+  left: 6%;
+  width: 18px;
+  --rot: 18deg;
+  --dur: 4.8s;
+  --delay: -2.1s;
+  opacity: 0.72;
+}
+
+/* ---------- the stage with the envelope ---------- */
+
+.cover__stage {
+  position: relative;
+  width: min(78vw, 410px);
+  margin: clamp(14px, 2.4vh, 26px) auto clamp(18px, 2.8vh, 30px);
+  animation: stageIn 1s cubic-bezier(0.2, 0.8, 0.25, 1) 0.12s backwards;
+}
+
+.cover__stage .cover__sticker {
+  z-index: 5;
+}
+
+.cover__sticker--puppy {
+  left: -168px;
+  bottom: -44px;
+  width: clamp(170px, 16vw, 232px);
+  --rot: -8deg;
+  --dur: 6.4s;
+  --delay: -1.2s;
+}
+
+.cover__sticker--bunny {
+  top: 2px;
+  right: -176px;
+  width: clamp(146px, 14vw, 205px);
+  --rot: 7deg;
+  --dur: 7.2s;
+  --delay: -3s;
+}
+
+/* ---------- the envelope (container query units) ---------- */
+
+.envelope-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.envelope {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 410 / 290;
+  container-type: inline-size;
+  perspective: 1100px;
+  filter:
+    drop-shadow(0 26px 30px rgba(2, 7, 20, 0.55))
+    drop-shadow(0 0 34px rgba(120, 160, 255, 0.14));
+  animation: envelopeBob 5.8s ease-in-out infinite alternate;
+  transition:
+    transform 0.5s ease,
+    filter 0.5s ease;
+}
+
+.envelope__back {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 4.4cqw;
+  background-color: #1b3a78;
+  background-image:
+    radial-gradient(rgba(188, 215, 255, 0.18) 0.32cqw, transparent 0.4cqw),
+    linear-gradient(155deg, #2c539d 0%, #1b3a78 45%, #122a5c 100%);
+  background-size:
+    3.2cqw 3.2cqw,
+    100% 100%;
+  box-shadow:
+    inset 0 0 0 0.5cqw rgba(188, 215, 255, 0.36),
+    inset 0 0 5cqw rgba(4, 10, 28, 0.35);
+}
+
+.envelope__letter {
+  position: absolute;
+  top: 8%;
+  left: 9%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 2.3cqw;
+  width: 82%;
+  height: 78%;
+  padding: 4.4cqw 6.4cqw;
+  border-radius: 1.8cqw;
+  background: linear-gradient(180deg, #fffcf5 0%, #fbf0df 100%);
+  box-shadow:
+    0 1cqw 2.4cqw rgba(4, 10, 28, 0.35),
+    inset 0 0 0 0.3cqw rgba(255, 255, 255, 0.6);
+  overflow: hidden;
+  transform: translateY(0) rotate(0deg);
+  transition: transform 0.74s cubic-bezier(0.2, 0.85, 0.25, 1);
+}
+
+.envelope__letter-head {
+  color: #e981ae;
+  font-family: var(--font-script);
+  font-size: 8.4cqw;
+  line-height: 1.1;
+  padding-bottom: 0.8cqw;
+  transform: rotate(-2deg);
+  transform-origin: left center;
+}
+
+.envelope__letter-line {
+  display: block;
+  width: 100%;
+  height: 1.25cqw;
+  border-radius: 99px;
+  background: rgba(29, 47, 87, 0.2);
+}
+
+.envelope__letter-line--short {
+  width: 62%;
+}
+
+.envelope__pockets {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 4.4cqw;
+  overflow: hidden;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 0.5cqw rgba(188, 215, 255, 0.26);
+}
+
+.envelope__pocket {
+  position: absolute;
+}
+
+.envelope__pocket--left {
+  top: 0;
+  left: 0;
+  width: 52%;
+  height: 100%;
+  clip-path: polygon(0 0, 100% 58%, 0 100%);
+  background: linear-gradient(128deg, #2e58a8 0%, #1f4186 48%, #16316a 100%);
+}
+
+.envelope__pocket--right {
+  top: 0;
+  right: 0;
+  width: 52%;
+  height: 100%;
+  clip-path: polygon(100% 0, 0 58%, 100% 100%);
+  background: linear-gradient(232deg, #294f9b 0%, #1c3b7c 48%, #132c60 100%);
+}
+
+.envelope__pocket--bottom {
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 74%;
+  clip-path: polygon(0 100%, 50% 30%, 100% 100%);
+  background: linear-gradient(180deg, #20448b 0%, #193874 42%, #10264f 100%);
+  filter: drop-shadow(0 -0.5cqw 0.7cqw rgba(4, 10, 28, 0.22));
+}
+
+.envelope__flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 4;
+  width: 100%;
+  height: 62%;
+  border-radius: 4.4cqw 4.4cqw 0 0;
+  overflow: hidden;
+  transform-origin: 50% 0%;
+  filter: drop-shadow(0 0.9cqw 0.8cqw rgba(4, 10, 28, 0.28));
+  transition:
+    transform 0.76s cubic-bezier(0.58, 0.04, 0.28, 1),
+    filter 0.5s ease;
+  backface-visibility: visible;
+  will-change: transform;
+}
+
+.envelope__flap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: linear-gradient(180deg, #3c67bd 0%, #294e9a 42%, #1d3c7f 100%);
+}
+
+.envelope__flap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 34%);
+}
+
+.envelope__seal {
+  position: absolute;
+  top: 45.5%;
+  left: 50%;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  width: 15.5cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffd0e3 0%, #ff9fc7 42%, #e679a8 78%, #c95c8c 100%);
+  box-shadow:
+    inset 0 -0.8cqw 1.2cqw rgba(130, 40, 80, 0.4),
+    inset 0 0.6cqw 0.8cqw rgba(255, 255, 255, 0.36),
+    0 1.2cqw 2cqw rgba(4, 10, 28, 0.42);
+  transform: translate(-50%, -50%);
+  transition:
+    transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1),
+    opacity 0.4s ease;
+}
+
+.envelope__seal::before {
+  content: '';
+  position: absolute;
+  inset: 1.5cqw;
+  border: 0.3cqw dashed rgba(255, 255, 255, 0.42);
+  border-radius: 50%;
+}
+
+.envelope__seal-heart {
+  position: relative;
+  z-index: 1;
+  width: 48%;
+  height: 48%;
+  color: #fff8ec;
+  filter: drop-shadow(0 0.35cqw 0.3cqw rgba(130, 40, 80, 0.35));
+}
+
+.envelope__stamp {
+  position: absolute;
+  top: 5%;
+  right: 4.5%;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2cqw;
+  width: 13cqw;
+  padding: 1.3cqw 0.6cqw 0.9cqw;
+  border-radius: 0.8cqw;
+  background: #fff7ec;
+  outline: 0.45cqw dotted rgba(255, 247, 236, 0.9);
+  outline-offset: 0.3cqw;
+  box-shadow: 0 0.7cqw 1.4cqw rgba(4, 10, 28, 0.32);
+  transform: rotate(4deg);
+}
+
+.envelope__stamp-heart {
+  width: 5.4cqw;
+  height: 5.4cqw;
+  color: #f283b0;
+}
+
+.envelope__stamp-text {
+  color: #26457f;
+  font-family: var(--font-hand);
+  font-size: 3.2cqw;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.envelope__postmark {
+  position: absolute;
+  top: 7.5%;
+  right: 16.5%;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 11.5cqw;
+  aspect-ratio: 1;
+  border: 0.35cqw solid rgba(232, 241, 255, 0.36);
+  border-radius: 50%;
+  color: rgba(232, 241, 255, 0.56);
+  font-family: var(--font-hand);
+  font-size: 3.8cqw;
+  line-height: 1;
+  transform: rotate(-10deg);
+}
+
+.envelope__postmark::before {
+  content: '';
+  position: absolute;
+  inset: 1.2cqw;
+  border: 0.25cqw dashed rgba(232, 241, 255, 0.32);
+  border-radius: 50%;
+}
+
+.envelope__postmark::after {
+  content: '♡';
+  position: relative;
+  z-index: 1;
+}
+
+.envelope__address {
+  position: absolute;
+  bottom: 8.5%;
+  left: 8.5%;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8cqw;
+  max-width: 64%;
+  text-align: left;
+  transform: rotate(-1.4deg);
+}
+
+.envelope__to,
+.envelope__from {
+  display: flex;
+  align-items: baseline;
+  gap: 1.2cqw;
+  overflow-wrap: anywhere;
+}
+
+.envelope__to {
+  color: var(--cream);
+  font-family: var(--font-hand);
+  font-size: 8.4cqw;
+  font-weight: 600;
+  line-height: 1.05;
+  text-shadow: 0 0.35cqw 0.6cqw rgba(4, 10, 28, 0.35);
+}
+
+.envelope__from {
+  color: rgba(232, 241, 255, 0.86);
+  font-family: var(--font-hand);
+  font-size: 4.8cqw;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.envelope__to em,
+.envelope__from em {
+  flex-shrink: 0;
+  color: rgba(188, 215, 255, 0.74);
+  font-family: var(--font-ui);
+  font-size: 2.35cqw;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  text-transform: uppercase;
+  text-shadow: none;
+}
+
+.envelope__tape {
+  position: absolute;
+  top: -3.2%;
+  left: 13%;
+  z-index: 7;
+  width: 21cqw;
+  height: 6.2cqw;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(255, 214, 232, 0.94) 0 1.25cqw,
+    rgba(255, 182, 211, 0.94) 1.25cqw 2.5cqw
+  );
+  clip-path: polygon(0 0, 100% 0, 96% 25%, 100% 50%, 96% 75%, 100% 100%, 0 100%, 4% 75%, 0 50%, 4% 25%);
+  box-shadow: 0 0.4cqw 0.8cqw rgba(4, 10, 28, 0.24);
+  transform: rotate(-7deg);
+}
+
+.envelope-wrap__mini {
+  position: absolute;
+  right: -17%;
+  bottom: -4%;
+  z-index: 8;
+  width: 20%;
+  height: auto;
+  pointer-events: none;
+  animation: floaty 5.2s ease-in-out -2.4s infinite alternate;
+  --rot: 9deg;
+}
+
+/* ---------- the "Read the letter" button ---------- */
+
+.read-btn {
+  position: relative;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.68em;
+  padding: 0.8em 1.7em 0.8em 1.15em;
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fffaf1 0%, #ffe8f1 100%);
+  color: #163066;
+  font-family: var(--font-ui);
+  font-size: clamp(1rem, 1.25vw, 1.1rem);
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  line-height: 1.2;
+  box-shadow:
+    0 7px 0 #cf86a8,
+    0 20px 40px rgba(2, 8, 22, 0.52),
+    0 0 0 6px rgba(255, 182, 211, 0.1);
+  animation: fadeUp 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.32s backwards;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.2s ease;
+}
+
+.read-btn::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  z-index: -1;
+  border: 2px solid rgba(255, 182, 211, 0.55);
+  border-radius: 999px;
+  pointer-events: none;
+  animation: haloPulse 2.9s ease-out 1.5s infinite;
+}
+
+.read-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: linear-gradient(180deg, #fffdf8 0%, #ffe1ee 100%);
+  box-shadow:
+    0 9px 0 #cf86a8,
+    0 24px 46px rgba(2, 8, 22, 0.55),
+    0 0 0 8px rgba(255, 182, 211, 0.14);
+}
+
+.read-btn:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow:
+    0 3px 0 #cf86a8,
+    0 10px 22px rgba(2, 8, 22, 0.45),
+    0 0 0 5px rgba(255, 182, 211, 0.1);
+}
+
+.read-btn:disabled {
+  opacity: 0.88;
+  transform: translateY(3px);
+  box-shadow:
+    0 4px 0 #cf86a8,
+    0 10px 22px rgba(2, 8, 26, 0.4);
+}
+
+.read-btn__heart {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 1.85em;
+  height: 1.85em;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffc1dc, #ff8fbd);
+  color: #fff;
+  box-shadow: inset 0 -2px 0 rgba(150, 60, 105, 0.3);
+}
+
+.read-btn__heart svg {
+  width: 56%;
+  height: 56%;
+}
+
+.read-btn__label {
+  white-space: nowrap;
+}
+
+.read-btn__arrow {
+  font-size: 1.15em;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.read-btn:hover:not(:disabled) .read-btn__arrow {
+  transform: translateX(4px);
+}
+
+.read-btn--small {
+  gap: 0.55em;
+  padding: 0.68em 1.35em 0.68em 0.95em;
+  font-size: 0.92rem;
+  box-shadow:
+    0 5px 0 #cf86a8,
+    0 14px 28px rgba(2, 8, 22, 0.42);
+}
+
+.read-btn--small::before {
+  display: none;
+}
+
+.read-btn--small:hover:not(:disabled) {
+  box-shadow:
+    0 7px 0 #cf86a8,
+    0 18px 32px rgba(2, 8, 22, 0.46);
+}
+
+.read-btn--small:active:not(:disabled) {
+  box-shadow:
+    0 2px 0 #cf86a8,
+    0 8px 16px rgba(2, 8, 22, 0.4);
+}
+
+.cover__hint {
+  margin: clamp(12px, 1.8vh, 18px) 0 0;
+  padding: 0 8px;
+  color: rgba(214, 228, 255, 0.62);
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  text-wrap: balance;
+  animation: fadeUp 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.46s backwards;
+}
+
+.cover__hint span {
+  color: var(--pink);
+  margin-right: 0.15em;
+}
+
+/* ---------- opening animation ---------- */
+
+.cover.is-leaving .cover__content {
+  animation: coverAway 0.9s cubic-bezier(0.5, 0, 0.3, 1) both;
+}
+
+.cover.is-leaving .cover__deco {
+  opacity: 0;
+}
+
+.cover.is-leaving .envelope {
+  animation: none;
+  transform: translateY(-4px) scale(1.02);
+  transition: transform 0.8s ease;
+}
+
+.cover.is-leaving .envelope__flap {
+  transform: rotateX(180deg);
+  filter: brightness(0.72) drop-shadow(0 -0.5cqw 0.8cqw rgba(4, 10, 28, 0.26));
+}
+
+.cover.is-leaving .envelope__seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1.42) rotate(24deg);
+  transition:
+    transform 0.5s cubic-bezier(0.3, 1.2, 0.5, 1),
+    opacity 0.42s ease 0.08s;
+}
+
+.cover.is-leaving .envelope__letter {
+  z-index: 5;
+  transform: translateY(-47%) rotate(-3deg) scale(1.02);
+  transition: transform 0.72s cubic-bezier(0.2, 0.85, 0.3, 1) 0.14s;
+}
+
+.cover.is-leaving .cover__sticker {
+  animation-play-state: paused;
+}
+
+.cover.is-leaving .read-btn {
+  pointer-events: none;
+}
+
+/* ---------- keyframes ---------- */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes stageIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes envelopeBob {
+  from {
+    transform: translateY(0) rotate(-0.7deg);
+  }
+  to {
+    transform: translateY(-9px) rotate(0.7deg);
+  }
+}
+
+@keyframes floaty {
+  from {
+    translate: 0 0;
+    rotate: var(--rot, 0deg);
+  }
+  to {
+    translate: 0 -11px;
+    rotate: calc(var(--rot, 0deg) + 2.6deg);
+  }
+}
+
+@keyframes coverAway {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  22% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.01);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-18px) scale(0.96);
+  }
+}
+
+@keyframes haloPulse {
+  0% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.2, 1.45);
+  }
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 1180px) {
+  .cover__sticker--puppy {
+    left: -146px;
+    bottom: -40px;
+    width: clamp(150px, 19vw, 192px);
+  }
+
+  .cover__sticker--bunny {
+    top: 0;
+    right: -150px;
+    width: clamp(130px, 16vw, 170px);
+  }
+
+  .cover__sticker--flower {
+    left: 15%;
+  }
+}
+
+@media (max-width: 900px) {
+  .cover__sticker--flower,
+  .cover__sticker--moon,
+  .cover__sticker--envelope,
+  .cover__sticker--sparkle {
+    display: none;
+  }
+
+  .cover__sticker--star {
+    top: 10%;
+    left: 8%;
+    width: 54px;
+  }
+
+  .cover__sticker--heart {
+    top: 9%;
+    right: 9%;
+    width: 46px;
+  }
+
+  .cover__sticker--bow {
+    right: 5%;
+    bottom: 6%;
+    width: 76px;
+  }
+
+  .cover__sticker--cloud {
+    left: 2%;
+    bottom: 4%;
+    width: 122px;
+  }
+}
+
+@media (max-width: 700px) {
+  .cover {
+    padding-top: 64px;
+    padding-bottom: max(14px, env(safe-area-inset-bottom));
+  }
+
+  .cover__eyebrow {
+    gap: 0.45em;
+    margin-bottom: 10px;
+    padding: 0.5em 0.95em;
+    font-size: 0.58rem;
+    letter-spacing: 0.13em;
+  }
+
+  .cover__title {
+    font-size: clamp(2.95rem, 12.6vw, 3.9rem);
+  }
+
+  .cover__sub {
+    padding: 0 14px;
+    font-size: 1.1rem;
+  }
+
+  .cover__stage {
+    width: min(80vw, 350px);
+    margin: 16px auto 26px;
+  }
+
+  .cover__sticker--puppy {
+    left: -20px;
+    bottom: -28px;
+    width: 112px;
+  }
+
+  .cover__sticker--bunny {
+    top: -22px;
+    right: -8px;
+    width: 96px;
+  }
+
+  /* Keep the address clear of the puppy sticker on small screens. */
+  .cover__stage .envelope__address {
+    right: 7%;
+    bottom: 6%;
+    left: auto;
+    align-items: flex-end;
+    max-width: 60%;
+    text-align: right;
+  }
+
+  .cover__stage .envelope__to,
+  .cover__stage .envelope__from {
+    justify-content: flex-end;
+    max-width: 100%;
+  }
+
+  .cover__stage .envelope__to {
+    font-size: 8cqw;
+  }
+
+  .cover__stage .envelope__from {
+    font-size: 4.5cqw;
+  }
+
+  .cover__sticker--star {
+    top: 8.5%;
+    left: 4%;
+    width: 42px;
+  }
+
+  .cover__sticker--heart {
+    top: 8%;
+    right: 4%;
+    width: 36px;
+  }
+
+  .cover__sticker--bow {
+    right: 2%;
+    bottom: 2.5%;
+    width: 62px;
+  }
+
+  .cover__sticker--cloud {
+    left: -22px;
+    bottom: 1.5%;
+    width: 100px;
+  }
+
+  .envelope-wrap__mini {
+    display: none;
+  }
+
+  .read-btn {
+    padding: 0.82em 1.5em 0.82em 1.05em;
+    font-size: 1.02rem;
+  }
+
+  .cover__hint {
+    max-width: 300px;
+    font-size: 0.72rem;
+    line-height: 1.45;
+  }
+}
+
+@media (max-width: 380px) {
+  .cover__sticker--puppy {
+    left: -14px;
+    width: 96px;
+  }
+
+  .cover__sticker--bunny {
+    right: -8px;
+    width: 84px;
+  }
+
+  .cover__hint {
+    max-width: 270px;
+  }
+}
+
+@media (max-height: 720px) and (max-width: 700px) {
+  .cover {
+    padding-top: 58px;
+  }
+
+  .cover__stage {
+    width: min(64vw, 300px);
+    margin: 12px auto 22px;
+  }
+
+  .cover__sub {
+    font-size: 1rem;
+  }
+
+  .cover__hint {
+    margin-top: 10px;
+  }
+}

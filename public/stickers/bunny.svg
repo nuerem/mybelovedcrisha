@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 390" role="img" aria-label="Cute bunny in a dark jester hood hugging a pink heart">
+  <defs>
+    <filter id="stickerOutline" x="-18%" y="-15%" width="136%" height="132%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="8" result="spread"/>
+      <feFlood flood-color="#ffffff" result="white"/>
+      <feComposite in="white" in2="spread" operator="in" result="border"/>
+      <feMerge>
+        <feMergeNode in="border"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="hoodGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b3d7c"/>
+      <stop offset="1" stop-color="#25264d"/>
+    </linearGradient>
+    <linearGradient id="heartGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffc6e0"/>
+      <stop offset="1" stop-color="#ff8fbd"/>
+    </linearGradient>
+    <linearGradient id="bowGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb9d8"/>
+      <stop offset="1" stop-color="#ff8cba"/>
+    </linearGradient>
+  </defs>
+
+  <g filter="url(#stickerOutline)">
+    <!-- fluffy tail -->
+    <circle cx="236" cy="298" r="14" fill="#ffffff" stroke="#26264a" stroke-width="3.6"/>
+
+    <!-- jester hood with two long pointed ears -->
+    <path d="M108 224
+             C 92 204, 90 162, 102 134
+             C 80 112, 56 76, 42 50
+             C 34 36, 46 22, 62 30
+             C 88 44, 116 82, 132 110
+             C 156 94, 204 94, 228 110
+             C 244 82, 272 44, 298 30
+             C 314 22, 326 36, 318 50
+             C 304 76, 280 112, 258 134
+             C 270 162, 268 204, 252 224
+             C 240 238, 222 236, 208 228
+             C 196 238, 164 238, 152 228
+             C 138 236, 120 238, 108 224 Z"
+          fill="url(#hoodGrad)" stroke="#23233f" stroke-width="3.8" stroke-linejoin="round"/>
+    <!-- hood highlights -->
+    <path d="M58 44 C 76 56, 96 80, 112 104" fill="none" stroke="#565aa6" stroke-width="4.2" stroke-linecap="round" opacity=".75"/>
+    <path d="M302 44 C 284 56, 264 80, 248 104" fill="none" stroke="#565aa6" stroke-width="4.2" stroke-linecap="round" opacity=".75"/>
+    <path d="M144 106 C 158 98, 202 98, 216 106" fill="none" stroke="#565aa6" stroke-width="4" stroke-linecap="round" opacity=".65"/>
+
+    <!-- pink skull emblem on the hood -->
+    <g>
+      <circle cx="180" cy="111" r="14.5" fill="#ffc3dd" stroke="#c46b93" stroke-width="3"/>
+      <rect x="172" y="119" width="16" height="12" rx="4.5" fill="#ffc3dd" stroke="#c46b93" stroke-width="3"/>
+      <circle cx="174.6" cy="110" r="3" fill="#2b2547"/>
+      <circle cx="185.4" cy="110" r="3" fill="#2b2547"/>
+      <path d="M180 114.2l-2 2.8h4z" fill="#c46b93"/>
+      <path d="M176.5 125v4.5M180 125v4.5M183.5 125v4.5" stroke="#c46b93" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+
+    <!-- body + feet -->
+    <ellipse cx="180" cy="258" rx="43" ry="45" fill="#ffffff" stroke="#26264a" stroke-width="3.8"/>
+    <ellipse cx="151" cy="304" rx="23" ry="13.5" fill="#ffffff" stroke="#26264a" stroke-width="3.6"/>
+    <ellipse cx="209" cy="304" rx="23" ry="13.5" fill="#ffffff" stroke="#26264a" stroke-width="3.6"/>
+    <path d="M143 306v7M151 305v8M159 306v7" stroke="#b6b9d8" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M201 306v7M209 305v8M217 306v7" stroke="#b6b9d8" stroke-width="2.6" stroke-linecap="round"/>
+
+    <!-- white face -->
+    <ellipse cx="180" cy="174" rx="64" ry="54" fill="#ffffff" stroke="#26264a" stroke-width="3.8"/>
+    <path d="M132 218 C 152 229, 208 229, 228 218 C 218 232, 198 236, 180 236 C 162 236, 142 232, 132 218 Z" fill="#f1f2fb" opacity=".9"/>
+
+    <!-- eyes -->
+    <ellipse cx="150" cy="172" rx="9.8" ry="13.2" fill="#1d1d35"/>
+    <circle cx="146.3" cy="167" r="3.8" fill="#ffffff"/>
+    <circle cx="153.4" cy="177.2" r="1.7" fill="#ffffff" opacity=".9"/>
+    <ellipse cx="210" cy="172" rx="9.8" ry="13.2" fill="#1d1d35"/>
+    <circle cx="206.3" cy="167" r="3.8" fill="#ffffff"/>
+    <circle cx="213.4" cy="177.2" r="1.7" fill="#ffffff" opacity=".9"/>
+    <path d="M139 161l-6-3.5M221 161l6-3.5" stroke="#26264a" stroke-width="3.2" stroke-linecap="round"/>
+
+    <!-- blush -->
+    <ellipse cx="126" cy="190" rx="13.5" ry="7.6" fill="#ffb3cf" opacity=".85"/>
+    <ellipse cx="234" cy="190" rx="13.5" ry="7.6" fill="#ffb3cf" opacity=".85"/>
+
+    <!-- mouth with a tiny fang -->
+    <path d="M169.5 186.5 Q180 183.5 190.5 186.5 Q189 197.5 180 198.5 Q171 197.5 169.5 186.5 Z" fill="#3b2948" stroke="#26264a" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M174 187.5 L177.2 194 L180.4 188.4 Z" fill="#ffffff" stroke="#26264a" stroke-width="2" stroke-linejoin="round"/>
+    <ellipse cx="181" cy="194.5" rx="4.8" ry="2.2" fill="#e57aa0" opacity=".9"/>
+
+    <!-- pink bow at the neck -->
+    <g>
+      <path d="M180 228 C 164 214, 146 212, 142 224 C 138 238, 158 242, 180 234 Z" fill="url(#bowGrad)" stroke="#b25a86" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M180 228 C 196 214, 214 212, 218 224 C 222 238, 202 242, 180 234 Z" fill="url(#bowGrad)" stroke="#b25a86" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M172 234 C 165 244, 160 252, 152 260 C 162 260, 172 252, 178 238 Z" fill="#ffa3cc" stroke="#b25a86" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M188 234 C 195 244, 200 252, 208 260 C 198 260, 188 252, 182 238 Z" fill="#ffa3cc" stroke="#b25a86" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="180" cy="230" r="7.4" fill="#ffb0d3" stroke="#b25a86" stroke-width="3"/>
+    </g>
+
+    <!-- heart she is hugging -->
+    <path d="M180 291 C 155 273, 147 253, 158 242.5 C 167 233.5, 178 239, 180 247 C 182 239, 193 233.5, 202 242.5 C 213 253, 205 273, 180 291 Z"
+          fill="url(#heartGrad)" stroke="#b25a86" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M164 249 C 161.5 255, 163 262, 168 268" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" opacity=".85"/>
+
+    <!-- paws over the heart -->
+    <ellipse cx="143" cy="259" rx="14.5" ry="11" fill="#ffffff" stroke="#26264a" stroke-width="3.4" transform="rotate(-24 143 259)"/>
+    <ellipse cx="217" cy="259" rx="14.5" ry="11" fill="#ffffff" stroke="#26264a" stroke-width="3.4" transform="rotate(24 217 259)"/>
+
+    <!-- little sparkles -->
+    <path d="M50 78c2.2 8.2 4.4 10.4 12.6 12.6-8.2 2.2-10.4 4.4-12.6 12.6-2.2-8.2-4.4-10.4-12.6-12.6C45.6 88.4 47.8 86.2 50 78z" fill="#ffb1cf"/>
+    <path d="M318 240c1.8 6.8 3.6 8.6 10.4 10.4-6.8 1.8-8.6 3.6-10.4 10.4-1.8-6.8-3.6-8.6-10.4-10.4 6.8-1.8 8.6-3.6 10.4-10.4z" fill="#a9c9ff"/>
+    <path d="M320 96c1.4 5.2 2.8 6.6 8 8-5.2 1.4-6.6 2.8-8 8-1.4-5.2-2.8-6.6-8-8 5.2-1.4 6.6-2.8 8-8z" fill="#ffe08c"/>
+    <path d="M44 292c1.2 4.4 2.4 5.6 6.8 6.8-4.4 1.2-5.6 2.4-6.8 6.8-1.2-4.4-2.4-5.6-6.8-6.8 4.4-1.2 5.6-2.4 6.8-6.8z" fill="#a9c9ff"/>
+  </g>
+</svg>

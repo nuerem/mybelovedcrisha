@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 320" role="img" aria-label="Cute white puppy sticker holding a love letter">
+  <defs>
+    <filter id="stickerOutline" x="-18%" y="-18%" width="136%" height="140%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="8" result="spread"/>
+      <feFlood flood-color="#ffffff" result="white"/>
+      <feComposite in="white" in2="spread" operator="in" result="border"/>
+      <feMerge>
+        <feMergeNode in="border"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <radialGradient id="eyeGrad" cx="35%" cy="28%" r="85%">
+      <stop offset="0" stop-color="#4474c7"/>
+      <stop offset="1" stop-color="#1d3263"/>
+    </radialGradient>
+    <linearGradient id="envGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd9e8"/>
+      <stop offset="1" stop-color="#ffb5d3"/>
+    </linearGradient>
+    <linearGradient id="earShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9f1ff"/>
+      <stop offset="1" stop-color="#d2e2ff"/>
+    </linearGradient>
+  </defs>
+
+  <g filter="url(#stickerOutline)">
+    <!-- curly cinnamon-roll tail -->
+    <g>
+      <circle cx="244" cy="244" r="19" fill="#ffffff" stroke="#3d578a" stroke-width="3.6"/>
+      <path d="M252 244a8 8 0 1 1-8-8 5 5 0 1 1-5 5" fill="none" stroke="#9fb7e4" stroke-width="3.2" stroke-linecap="round"/>
+    </g>
+
+    <!-- long floppy ears -->
+    <g>
+      <path d="M132 128 C 110 102, 64 94, 34 116 C 8 136, 10 170, 40 180 C 72 190, 110 168, 130 148 Z" fill="#ffffff" stroke="#3d578a" stroke-width="3.8" stroke-linejoin="round"/>
+      <path d="M112 136 C 94 120, 62 114, 44 128 C 26 142, 32 162, 52 166 C 74 170, 98 154, 112 142 Z" fill="url(#earShade)"/>
+    </g>
+    <g transform="translate(360 0) scale(-1 1)">
+      <path d="M132 128 C 110 102, 64 94, 34 116 C 8 136, 10 170, 40 180 C 72 190, 110 168, 130 148 Z" fill="#ffffff" stroke="#3d578a" stroke-width="3.8" stroke-linejoin="round"/>
+      <path d="M112 136 C 94 120, 62 114, 44 128 C 26 142, 32 162, 52 166 C 74 170, 98 154, 112 142 Z" fill="url(#earShade)"/>
+    </g>
+
+    <!-- body + feet -->
+    <path d="M180 198 C 214 198, 232 220, 232 252 C 232 276, 214 288, 180 288 C 146 288, 128 276, 128 252 C 128 220, 146 198, 180 198 Z" fill="#ffffff" stroke="#3d578a" stroke-width="3.8" stroke-linejoin="round"/>
+    <ellipse cx="150" cy="278" rx="24" ry="14" fill="#ffffff" stroke="#3d578a" stroke-width="3.6"/>
+    <ellipse cx="210" cy="278" rx="24" ry="14" fill="#ffffff" stroke="#3d578a" stroke-width="3.6"/>
+    <path d="M142 280v7M150 279v8M158 280v7" stroke="#a9bfe8" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M202 280v7M210 279v8M218 280v7" stroke="#a9bfe8" stroke-width="2.6" stroke-linecap="round"/>
+
+    <!-- head -->
+    <ellipse cx="180" cy="140" rx="84" ry="69" fill="#ffffff" stroke="#3d578a" stroke-width="3.8"/>
+    <path d="M128 192 C 150 204, 210 204, 232 192 C 222 206, 198 211, 180 211 C 162 211, 138 206, 128 192 Z" fill="#edf3ff" opacity=".85"/>
+
+    <!-- face -->
+    <ellipse cx="147" cy="141" rx="11.5" ry="14" fill="url(#eyeGrad)"/>
+    <circle cx="143" cy="136" r="4.2" fill="#ffffff"/>
+    <circle cx="150.5" cy="146" r="1.9" fill="#ffffff" opacity=".9"/>
+    <ellipse cx="213" cy="141" rx="11.5" ry="14" fill="url(#eyeGrad)"/>
+    <circle cx="209" cy="136" r="4.2" fill="#ffffff"/>
+    <circle cx="216.5" cy="146" r="1.9" fill="#ffffff" opacity=".9"/>
+
+    <ellipse cx="118" cy="161" rx="15" ry="8.5" fill="#ffb1cf" opacity=".82"/>
+    <ellipse cx="242" cy="161" rx="15" ry="8.5" fill="#ffb1cf" opacity=".82"/>
+
+    <path d="M168 156 Q180 150.5 192 156 Q191.5 170 180 172 Q168.5 170 168 156 Z" fill="#ff8fb6" stroke="#b9648c" stroke-width="3" stroke-linejoin="round"/>
+    <ellipse cx="180" cy="165.5" rx="6.4" ry="3.4" fill="#ffc4da"/>
+
+    <!-- love letter envelope -->
+    <g transform="rotate(-5 180 236)">
+      <rect x="139" y="208" width="82" height="57" rx="8" fill="url(#envGrad)" stroke="#b9648c" stroke-width="3.6"/>
+      <path d="M142 212 L180 240 L218 212" fill="none" stroke="#b9648c" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M180 249 C 173.5 244, 170 238.5, 174 235.5 C 176.6 233.6, 179 235.4, 180 237.4 C 181 235.4, 183.4 233.6, 186 235.5 C 190 238.5, 186.5 244, 180 249 Z" fill="#ff6f9f" stroke="#a94e77" stroke-width="2.4" stroke-linejoin="round"/>
+    </g>
+    <ellipse cx="136" cy="238" rx="15" ry="11.5" fill="#ffffff" stroke="#3d578a" stroke-width="3.4" transform="rotate(-22 136 238)"/>
+    <ellipse cx="224" cy="238" rx="15" ry="11.5" fill="#ffffff" stroke="#3d578a" stroke-width="3.4" transform="rotate(22 224 238)"/>
+
+    <!-- little sparkles -->
+    <path d="M54 54c2.2 8.2 4.4 10.4 12.6 12.6-8.2 2.2-10.4 4.4-12.6 12.6-2.2-8.2-4.4-10.4-12.6-12.6C49.6 64.4 51.8 62.2 54 54z" fill="#ffe08c"/>
+    <path d="M314 62c1.7 6.4 3.4 8.1 9.8 9.8-6.4 1.7-8.1 3.4-9.8 9.8-1.7-6.4-3.4-8.1-9.8-9.8 6.4-1.7 8.1-3.4 9.8-9.8z" fill="#a9c9ff"/>
+    <path d="M58 252c1.4 5.2 2.8 6.6 8 8-5.2 1.4-6.6 2.8-8 8-1.4-5.2-2.8-6.6-8-8 5.2-1.4 6.6-2.8 8-8z" fill="#ffb1cf"/>
+  </g>
+</svg>

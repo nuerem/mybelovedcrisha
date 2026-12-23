@@ -1,0 +1,40 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Syntax check server
+        run: pnpm check
+
+      - name: Run tests
+        run: pnpm test
+
+      - name: Production build (server mode)
+        run: pnpm build
+
+      - name: Production build (GitHub Pages mode)
+        run: pnpm build
+        env:
+          VITE_STATIC: 'true'
+          VITE_BASE: /mybelovedcrisha/
