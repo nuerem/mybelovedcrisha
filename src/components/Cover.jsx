@@ -1,7 +1,7 @@
 import { sticker } from '../lib/assets.js';
 import { HeartIcon, SparkleIcon } from './Icons.jsx';
 
-export default function Cover({ letter, leaving, onRead }) {
+export default function Cover({ letter, leaving, onRead, onReadMusic }) {
   const env = letter.envelope || {};
   const to = env.to || letter.recipient;
   const from = env.from || '';
@@ -17,6 +17,10 @@ export default function Cover({ letter, leaving, onRead }) {
         <img className="sticker cover__sticker cover__sticker--flower" src={sticker('flower')} alt="" draggable="false" />
         <img className="sticker cover__sticker cover__sticker--moon" src={sticker('moon')} alt="" draggable="false" />
         <img className="sticker cover__sticker cover__sticker--envelope" src={sticker('envelope-mini')} alt="" draggable="false" />
+        <img className="sticker cover__sticker cover__sticker--snowglobe" src={sticker('snowglobe')} alt="" draggable="false" />
+        <img className="sticker cover__sticker cover__sticker--snowman" src={sticker('snowman')} alt="" draggable="false" />
+        <img className="sticker cover__sticker cover__sticker--reindeer" src={sticker('reindeer')} alt="" draggable="false" />
+        <img className="sticker cover__sticker cover__sticker--cocoa" src={sticker('cocoa')} alt="" draggable="false" />
         <img className="sticker cover__sticker cover__sticker--sparkle cover__sticker--sparkle-a" src={sticker('sparkle')} alt="" draggable="false" />
         <img className="sticker cover__sticker cover__sticker--sparkle cover__sticker--sparkle-b" src={sticker('sparkle')} alt="" draggable="false" />
         <img className="sticker cover__sticker cover__sticker--sparkle cover__sticker--sparkle-c" src={sticker('sparkle')} alt="" draggable="false" />
@@ -86,10 +90,30 @@ export default function Cover({ letter, leaving, onRead }) {
             </span>
 
             <img className="sticker envelope-wrap__mini" src={sticker('envelope-mini')} alt="" draggable="false" />
+
+            <span className="envelope-sparks" aria-hidden="true">
+              <i style={{ '--x': '-105px', '--y': '-64px', '--r': '-24deg', '--d': '40ms' }}>♡</i>
+              <i style={{ '--x': '112px', '--y': '-70px', '--r': '20deg', '--d': '90ms' }}>✦</i>
+              <i style={{ '--x': '-128px', '--y': '18px', '--r': '-12deg', '--d': '140ms' }}>✦</i>
+              <i style={{ '--x': '130px', '--y': '22px', '--r': '16deg', '--d': '70ms' }}>♡</i>
+              <i style={{ '--x': '-56px', '--y': '-108px', '--r': '14deg', '--d': '160ms' }}>✧</i>
+              <i style={{ '--x': '58px', '--y': '-112px', '--r': '-18deg', '--d': '120ms' }}>♡</i>
+              <i style={{ '--x': '-24px', '--y': '58px', '--r': '10deg', '--d': '190ms' }}>✦</i>
+              <i style={{ '--x': '54px', '--y': '64px', '--r': '-8deg', '--d': '150ms' }}>✧</i>
+            </span>
           </div>
         </div>
 
-        <button type="button" className="read-btn" onClick={onRead} disabled={leaving}>
+        <button
+          type="button"
+          className="read-btn"
+          onClick={onRead}
+          onPointerDown={(event) => {
+            // Start the (already warmed-up) song on finger-down, before the click even fires.
+            if (!leaving && (event.button === 0 || event.pointerType === 'touch')) onReadMusic?.();
+          }}
+          disabled={leaving}
+        >
           <span className="read-btn__heart" aria-hidden="true">
             <HeartIcon />
           </span>
@@ -100,7 +124,7 @@ export default function Cover({ letter, leaving, onRead }) {
         </button>
 
         <p className="cover__hint">
-          <span aria-hidden="true">♫</span> best with sound on — there&apos;s a sweet instrumental waiting inside
+          <span aria-hidden="true">♫</span> best with sound on — the sweet instrumental starts the moment you open it
         </p>
       </div>
     </main>

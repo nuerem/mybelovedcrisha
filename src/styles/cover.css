@@ -200,6 +200,43 @@
   opacity: 0.72;
 }
 
+/* winter friends: snow globe, snowman, reindeer + a cozy mug of cocoa */
+.cover__sticker--snowglobe {
+  top: 27%;
+  left: 5%;
+  width: clamp(72px, 7vw, 104px);
+  --rot: -5deg;
+  --dur: 7.2s;
+  --delay: -2.8s;
+}
+
+.cover__sticker--snowman {
+  top: 22%;
+  right: 7%;
+  width: clamp(58px, 5.6vw, 84px);
+  --rot: 6deg;
+  --dur: 6.1s;
+  --delay: -3.2s;
+}
+
+.cover__sticker--reindeer {
+  top: 55%;
+  right: 9%;
+  width: clamp(84px, 8vw, 122px);
+  --rot: 5deg;
+  --dur: 6.9s;
+  --delay: -2s;
+}
+
+.cover__sticker--cocoa {
+  top: 56%;
+  left: 6.2%;
+  width: clamp(56px, 5.4vw, 82px);
+  --rot: -5deg;
+  --dur: 5.9s;
+  --delay: -1.4s;
+}
+
 /* ---------- the stage with the envelope ---------- */
 
 .cover__stage {
@@ -236,6 +273,58 @@
 .envelope-wrap {
   position: relative;
   width: 100%;
+}
+
+.envelope-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 6% 2%;
+  z-index: 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(170, 200, 255, 0.42), rgba(255, 180, 215, 0.18) 56%, transparent 76%);
+  filter: blur(20px);
+  opacity: 0.55;
+  pointer-events: none;
+  transition:
+    opacity 0.45s ease,
+    transform 0.7s var(--ease-soft);
+}
+
+/* little sparkles that burst out when the seal pops */
+.envelope-sparks {
+  position: absolute;
+  top: 45.5%;
+  left: 50%;
+  z-index: 10;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.envelope-sparks i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: #ffc4de;
+  font-family: var(--font-ui);
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1;
+  opacity: 0;
+  text-shadow: 0 0 14px rgba(255, 170, 210, 0.7);
+  transform: translate(-50%, -50%);
+  will-change: transform, opacity;
+}
+
+.envelope-sparks i:nth-child(3n) {
+  color: #ffe08c;
+  font-size: 18px;
+}
+
+.envelope-sparks i:nth-child(3n + 2) {
+  color: #bcd7ff;
+  font-size: 16px;
 }
 
 .envelope {
@@ -650,6 +739,15 @@
   background: linear-gradient(180deg, #ffc1dc, #ff8fbd);
   color: #fff;
   box-shadow: inset 0 -2px 0 rgba(150, 60, 105, 0.3);
+  transition: transform 0.22s var(--ease-spring);
+}
+
+.read-btn:hover:not(:disabled) .read-btn__heart {
+  transform: scale(1.06);
+}
+
+.read-btn:active:not(:disabled) .read-btn__heart {
+  transform: scale(0.88);
 }
 
 .read-btn__heart svg {
@@ -717,36 +815,61 @@
 /* ---------- opening animation ---------- */
 
 .cover.is-leaving .cover__content {
-  animation: coverAway 0.9s cubic-bezier(0.5, 0, 0.3, 1) both;
+  animation: coverAway 0.88s cubic-bezier(0.5, 0, 0.22, 1) both;
 }
 
 .cover.is-leaving .cover__deco {
   opacity: 0;
+  transition: opacity 0.36s ease;
+}
+
+.cover.is-leaving .envelope-wrap::before {
+  opacity: 1;
+  transform: scale(1.16);
 }
 
 .cover.is-leaving .envelope {
   animation: none;
-  transform: translateY(-4px) scale(1.02);
-  transition: transform 0.8s ease;
+  transform: translateY(-6px) scale(1.035);
+  transition: transform 0.78s cubic-bezier(0.2, 0.8, 0.25, 1);
 }
 
 .cover.is-leaving .envelope__flap {
   transform: rotateX(180deg);
-  filter: brightness(0.72) drop-shadow(0 -0.5cqw 0.8cqw rgba(4, 10, 28, 0.26));
+  filter: drop-shadow(0 -0.5cqw 1.1cqw rgba(4, 10, 28, 0.3));
+}
+
+.cover.is-leaving .envelope__flap::before {
+  background:
+    radial-gradient(circle at 50% 38%, rgba(255, 255, 255, 0.55), transparent 64%),
+    repeating-linear-gradient(135deg, #fff2f7 0 1.3cqw, #ffc7dd 1.3cqw 2.6cqw);
+}
+
+.cover.is-leaving .envelope__flap::after {
+  opacity: 0.22;
 }
 
 .cover.is-leaving .envelope__seal {
   opacity: 0;
-  transform: translate(-50%, -50%) scale(1.42) rotate(24deg);
+  transform: translate(-50%, -50%) scale(1.5) rotate(28deg);
   transition:
-    transform 0.5s cubic-bezier(0.3, 1.2, 0.5, 1),
-    opacity 0.42s ease 0.08s;
+    transform 0.48s cubic-bezier(0.3, 1.2, 0.5, 1),
+    opacity 0.36s ease 0.06s;
 }
 
 .cover.is-leaving .envelope__letter {
   z-index: 5;
-  transform: translateY(-47%) rotate(-3deg) scale(1.02);
-  transition: transform 0.72s cubic-bezier(0.2, 0.85, 0.3, 1) 0.14s;
+  transform: translateY(-56%) rotate(-3.5deg) scale(1.035);
+  transition: transform 0.7s cubic-bezier(0.2, 0.85, 0.3, 1) 0.12s;
+}
+
+.cover.is-leaving .envelope-sparks i {
+  animation: sparkBurst 0.72s cubic-bezier(0.16, 0.84, 0.3, 1) var(--d, 0ms) both;
+}
+
+.cover.is-leaving .envelope-wrap__mini {
+  opacity: 0;
+  transition: opacity 0.25s ease;
 }
 
 .cover.is-leaving .cover__sticker {
@@ -806,13 +929,27 @@
     opacity: 1;
     transform: translateY(0) scale(1);
   }
-  22% {
+  20% {
     opacity: 1;
-    transform: translateY(-2px) scale(1.01);
+    transform: translateY(-3px) scale(1.012);
   }
   100% {
     opacity: 0;
-    transform: translateY(-18px) scale(0.96);
+    transform: translateY(-26px) scale(0.965);
+  }
+}
+
+@keyframes sparkBurst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.35) rotate(0deg);
+  }
+  22% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--x, 0px)), calc(-50% + var(--y, 0px))) scale(1.08) rotate(var(--r, 0deg));
   }
 }
 
@@ -846,13 +983,41 @@
   .cover__sticker--flower {
     left: 15%;
   }
+
+  .cover__sticker--snowglobe {
+    left: 4%;
+    top: 26%;
+    width: clamp(62px, 7vw, 86px);
+  }
+
+  .cover__sticker--cocoa {
+    left: 5.2%;
+    top: 56%;
+    width: clamp(50px, 5.2vw, 68px);
+  }
+
+  .cover__sticker--snowman {
+    right: 6.5%;
+    top: 22%;
+    width: clamp(52px, 5.4vw, 70px);
+  }
+
+  .cover__sticker--reindeer {
+    right: 8.5%;
+    top: 54%;
+    width: clamp(78px, 8vw, 100px);
+  }
 }
 
 @media (max-width: 900px) {
   .cover__sticker--flower,
   .cover__sticker--moon,
   .cover__sticker--envelope,
-  .cover__sticker--sparkle {
+  .cover__sticker--sparkle,
+  .cover__sticker--snowglobe,
+  .cover__sticker--snowman,
+  .cover__sticker--reindeer,
+  .cover__sticker--cocoa {
     display: none;
   }
 
@@ -969,6 +1134,23 @@
     width: 100px;
   }
 
+  /* keep two little winter friends on phones, tucked into the side margins */
+  .cover__sticker--snowglobe {
+    display: block;
+    top: 22%;
+    left: 1.5%;
+    width: 54px;
+    --rot: -5deg;
+  }
+
+  .cover__sticker--snowman {
+    display: block;
+    top: 21.5%;
+    right: 2%;
+    width: 46px;
+    --rot: 5deg;
+  }
+
   .envelope-wrap__mini {
     display: none;
   }
@@ -994,6 +1176,16 @@
   .cover__sticker--bunny {
     right: -8px;
     width: 84px;
+  }
+
+  .cover__sticker--snowglobe {
+    left: 1%;
+    width: 46px;
+  }
+
+  .cover__sticker--snowman {
+    right: 1.5%;
+    width: 40px;
   }
 
   .cover__hint {

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 340" role="img" aria-label="Cute snowman in a navy beanie holding a pink heart">
+  <defs>
+    <filter id="stickerOutline" x="-16%" y="-14%" width="132%" height="130%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="8" result="spread"/>
+      <feFlood flood-color="#ffffff" result="white"/>
+      <feComposite in="white" in2="spread" operator="in" result="border"/>
+      <feMerge>
+        <feMergeNode in="border"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="hatGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a64b2"/>
+      <stop offset="1" stop-color="#1c3a79"/>
+    </linearGradient>
+    <linearGradient id="pinkGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd0e4"/>
+      <stop offset="1" stop-color="#ff8fbd"/>
+    </linearGradient>
+    <radialGradient id="heartGrad" cx="34%" cy="28%" r="85%">
+      <stop offset="0" stop-color="#ffd3e6"/>
+      <stop offset=".55" stop-color="#ff9dc7"/>
+      <stop offset="1" stop-color="#f27bab"/>
+    </radialGradient>
+    <clipPath id="scarfClip">
+      <path d="M96 180 C 118 196, 162 196, 184 180 L 189 198 C 164 214, 116 214, 91 198 Z"/>
+    </clipPath>
+  </defs>
+
+  <g filter="url(#stickerOutline)">
+    <!-- snow mound -->
+    <path d="M38 318 C 58 300, 92 302, 112 310 C 136 296, 174 296, 198 310 C 218 302, 242 304, 250 318 C 214 333, 82 333, 38 318 Z" fill="#f2f8ff" stroke="#7090c6" stroke-width="3.2"/>
+
+    <!-- twig arms -->
+    <g fill="none" stroke="#2c3e68" stroke-width="5.2" stroke-linecap="round">
+      <path d="M105 198 C 88 190, 76 176, 68 160"/>
+      <path d="M82 178 C 74 180, 66 176, 60 168"/>
+      <path d="M74 168 C 68 170, 62 166, 58 160"/>
+      <path d="M175 198 C 192 188, 204 174, 210 158"/>
+      <path d="M198 176 C 206 178, 214 174, 220 166"/>
+      <path d="M206 166 C 212 168, 218 164, 222 158"/>
+    </g>
+
+    <!-- snow body -->
+    <circle cx="140" cy="266" r="48" fill="#ffffff" stroke="#3d578a" stroke-width="3.8"/>
+    <path d="M98 280 C 110 302, 170 302, 182 280" fill="none" stroke="#dbe8ff" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+    <circle cx="140" cy="202" r="38" fill="#ffffff" stroke="#3d578a" stroke-width="3.8"/>
+    <path d="M108 216 C 120 230, 160 230, 172 216" fill="none" stroke="#dbe8ff" stroke-width="4.5" stroke-linecap="round" opacity=".9"/>
+
+    <!-- head -->
+    <circle cx="140" cy="138" r="54" fill="#ffffff" stroke="#3d578a" stroke-width="3.8"/>
+    <path d="M100 166 C 118 182, 162 182, 180 166" fill="none" stroke="#e3eeff" stroke-width="4.5" stroke-linecap="round" opacity=".9"/>
+
+    <!-- face -->
+    <ellipse cx="120" cy="134" rx="7.5" ry="9.5" fill="#23345c"/>
+    <circle cx="117.4" cy="130.6" r="2.8" fill="#ffffff"/>
+    <ellipse cx="160" cy="134" rx="7.5" ry="9.5" fill="#23345c"/>
+    <circle cx="157.4" cy="130.6" r="2.8" fill="#ffffff"/>
+    <ellipse cx="101" cy="153" rx="10" ry="5.5" fill="#ff9ec7" opacity=".78"/>
+    <ellipse cx="179" cy="153" rx="10" ry="5.5" fill="#ff9ec7" opacity=".78"/>
+    <path d="M137 147 L 171 154 L 137 161 Z" fill="#ff9a5c" stroke="#b85c2d" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M142 151 L 158 153.5" fill="none" stroke="#ffd0ad" stroke-width="2.2" stroke-linecap="round" opacity=".8"/>
+    <path d="M126 169 Q140 181 154 169" fill="none" stroke="#3d578a" stroke-width="3.2" stroke-linecap="round"/>
+
+    <!-- navy beanie -->
+    <path d="M92 110 C 96 72, 116 54, 140 54 C 164 54, 184 72, 188 110 C 170 102, 110 102, 92 110 Z" fill="url(#hatGrad)" stroke="#162c5a" stroke-width="3.8" stroke-linejoin="round"/>
+    <path d="M126 106 C 127 86, 130 70, 136 58 M140 104 L 140 56 M154 106 C 153 86, 150 70, 144 58" fill="none" stroke="#6d96dd" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+    <path d="M140 72c1.5 5.4 3 6.9 8.4 8.4-5.4 1.5-6.9 3-8.4 8.4-1.5-5.4-3-6.9-8.4-8.4 5.4-1.5 6.9-3 8.4-8.4z" fill="#ffe08c"/>
+    <rect x="88" y="102" width="104" height="22" rx="11" fill="url(#pinkGrad)" stroke="#b25a86" stroke-width="3.6"/>
+    <path d="M106 106v14M122 106v14M138 106v14M154 106v14M170 106v14" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity=".4"/>
+    <circle cx="140" cy="44" r="16" fill="#ffd0e4" stroke="#b25a86" stroke-width="3.4"/>
+    <path d="M131 40 C 134 36, 138 35, 142 36 M145 42 C 148 43, 150 46, 151 50" fill="none" stroke="#fff3f8" stroke-width="2.8" stroke-linecap="round" opacity=".85"/>
+
+    <!-- pink scarf -->
+    <path d="M96 180 C 118 196, 162 196, 184 180 L 189 198 C 164 214, 116 214, 91 198 Z" fill="url(#pinkGrad)" stroke="#b25a86" stroke-width="3.6" stroke-linejoin="round"/>
+    <g clip-path="url(#scarfClip)">
+      <path d="M122 188 C 124 196, 125 204, 124 212" fill="none" stroke="#fff3e3" stroke-width="6"/>
+      <path d="M160 188 C 162 196, 163 204, 162 212" fill="none" stroke="#fff3e3" stroke-width="6"/>
+    </g>
+    <path d="M166 202 C 182 218, 190 240, 184 260 L 160 254 C 168 238, 162 220, 150 208 Z" fill="url(#pinkGrad)" stroke="#b25a86" stroke-width="3.4" stroke-linejoin="round"/>
+    <path d="M176 216 C 181 226, 184 236, 184 246" fill="none" stroke="#fff3e3" stroke-width="5.5"/>
+    <path d="M164 255l-3 9M171 256l-3 9M179 257l-3 9" stroke="#b25a86" stroke-width="2.8" stroke-linecap="round"/>
+
+    <!-- heart held on the tummy -->
+    <path d="M140 282 C 110 262, 100 242, 112 229 C 123 218, 136 225, 140 233 C 144 225, 157 218, 168 229 C 180 242, 170 262, 140 282 Z" fill="url(#heartGrad)" stroke="#b25a86" stroke-width="3.6" stroke-linejoin="round"/>
+    <path d="M123 238 C 120 246, 122 254, 128 261" fill="none" stroke="#ffffff" stroke-width="3.8" stroke-linecap="round" opacity=".78"/>
+
+    <!-- sparkles -->
+    <path d="M232 64c2.2 8.2 4.4 10.4 12.6 12.6-8.2 2.2-10.4 4.4-12.6 12.6-2.2-8.2-4.4-10.4-12.6-12.6 8.2-2.2 10.4-4.4 12.6-12.6z" fill="#ffe08c"/>
+    <path d="M42 84c1.8 6.8 3.6 8.6 10.4 10.4-6.8 1.8-8.6 3.6-10.4 10.4-1.8-6.8-3.6-8.6-10.4-10.4 6.8-1.8 8.6-3.6 10.4-10.4z" fill="#a9c9ff"/>
+    <path d="M240 152c1.5 5.4 3 6.9 8.4 8.4-5.4 1.5-6.9 3-8.4 8.4-1.5-5.4-3-6.9-8.4-8.4 5.4-1.5 6.9-3 8.4-8.4z" fill="#ffb1cf"/>
+  </g>
+</svg>

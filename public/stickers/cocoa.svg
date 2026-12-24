@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 270" role="img" aria-label="Kawaii mug of hot cocoa with marshmallows and a candy cane">
+  <defs>
+    <filter id="stickerOutline" x="-16%" y="-16%" width="132%" height="132%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="7" result="spread"/>
+      <feFlood flood-color="#ffffff" result="white"/>
+      <feComposite in="white" in2="spread" operator="in" result="border"/>
+      <feMerge>
+        <feMergeNode in="border"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="mugGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd5e6"/>
+      <stop offset="1" stop-color="#ff96c1"/>
+    </linearGradient>
+    <linearGradient id="saucerGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#355ba4"/>
+      <stop offset="1" stop-color="#193672"/>
+    </linearGradient>
+    <clipPath id="cocoaClip">
+      <ellipse cx="117" cy="120" rx="52" ry="13.5"/>
+    </clipPath>
+  </defs>
+
+  <g filter="url(#stickerOutline)">
+    <!-- steam -->
+    <g fill="none" stroke="#c9dfff" stroke-width="5.2" stroke-linecap="round">
+      <path d="M84 86 C 74 72, 92 62, 82 44"/>
+      <path d="M118 78 C 106 62, 128 50, 116 32"/>
+      <path d="M152 88 C 144 76, 160 66, 152 50"/>
+    </g>
+
+    <!-- saucer -->
+    <ellipse cx="116" cy="234" rx="94" ry="17" fill="url(#saucerGrad)" stroke="#142950" stroke-width="3.6"/>
+    <ellipse cx="116" cy="231" rx="72" ry="10" fill="#3b66b2" opacity=".75"/>
+
+    <!-- handle -->
+    <path d="M176 150 C 220 146, 224 194, 176 190" fill="none" stroke="#a94e77" stroke-width="20" stroke-linecap="round"/>
+    <path d="M176 150 C 220 146, 224 194, 176 190" fill="none" stroke="#ffb2d4" stroke-width="12.5" stroke-linecap="round"/>
+
+    <!-- mug body -->
+    <path d="M56 134 C 56 122, 64 116, 76 116 L 158 116 C 170 116, 178 122, 178 134 L 170 208 C 168 222, 156 230, 140 230 L 94 230 C 78 230, 66 222, 64 208 Z" fill="url(#mugGrad)" stroke="#a94e77" stroke-width="3.8" stroke-linejoin="round"/>
+    <path d="M72 134 C 72 128, 76 124, 82 124" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" opacity=".55"/>
+
+    <!-- kawaii face -->
+    <path d="M91 158 Q98 149 105 158" fill="none" stroke="#6e2c50" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M129 158 Q136 149 143 158" fill="none" stroke="#6e2c50" stroke-width="3.4" stroke-linecap="round"/>
+    <ellipse cx="84" cy="173" rx="9.5" ry="5.4" fill="#ff5f9d" opacity=".5"/>
+    <ellipse cx="150" cy="173" rx="9.5" ry="5.4" fill="#ff5f9d" opacity=".5"/>
+    <path d="M109 170 Q117 181 125 170" fill="none" stroke="#6e2c50" stroke-width="3.2" stroke-linecap="round"/>
+
+    <!-- little heart on the mug -->
+    <path d="M117 212 C 108 205.5, 105 199, 109 195.5 C 112 193, 115.5 195.5, 117 198 C 118.5 195.5, 122 193, 125 195.5 C 129 199, 126 205.5, 117 212 Z" fill="#fff8ec" opacity=".9"/>
+
+    <!-- rim + cocoa -->
+    <ellipse cx="117" cy="120" rx="62" ry="19" fill="#ffe2ee" stroke="#a94e77" stroke-width="3.6"/>
+    <ellipse cx="117" cy="120" rx="52" ry="13.5" fill="#7a4a3a" stroke="#5a3327" stroke-width="2.8"/>
+
+    <!-- marshmallows floating in the cocoa -->
+    <g clip-path="url(#cocoaClip)">
+      <g transform="rotate(-9 102 117)">
+        <rect x="91" y="108" width="23" height="17" rx="5.5" fill="#fffdf8" stroke="#d9bccd" stroke-width="2.4"/>
+        <path d="M96 112 C 98 110, 101 110, 103 112" fill="none" stroke="#ffe6f0" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+      <g transform="rotate(7 131 114)">
+        <rect x="119" y="105" width="24" height="18" rx="6" fill="#fffdf8" stroke="#d9bccd" stroke-width="2.4"/>
+        <path d="M125 110 C 127 108, 130 108, 132 110" fill="none" stroke="#ffe6f0" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+      <g transform="rotate(-4 153 121)">
+        <rect x="142" y="112" width="22" height="17" rx="5.5" fill="#fff3e3" stroke="#e0c4b6" stroke-width="2.4"/>
+      </g>
+      <ellipse cx="117" cy="120" rx="52" ry="13.5" fill="none" stroke="#5a3327" stroke-width="2.8"/>
+    </g>
+
+    <!-- candy cane -->
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M155 112 C 160 90, 168 66, 174 54 C 180 36, 206 36, 206 58 C 206 70, 194 74, 188 66" stroke="#6b3550" stroke-width="15"/>
+      <path d="M155 112 C 160 90, 168 66, 174 54 C 180 36, 206 36, 206 58 C 206 70, 194 74, 188 66" stroke="#fff8ec" stroke-width="9.5"/>
+      <path d="M155 112 C 160 90, 168 66, 174 54 C 180 36, 206 36, 206 58 C 206 70, 194 74, 188 66" stroke="#ff7fae" stroke-width="9.5" stroke-dasharray="7 9"/>
+    </g>
+
+    <!-- sparkles -->
+    <path d="M224 100c1.8 6.8 3.6 8.6 10.4 10.4-6.8 1.8-8.6 3.6-10.4 10.4-1.8-6.8-3.6-8.6-10.4-10.4 6.8-1.8 8.6-3.6 10.4-10.4z" fill="#ffe08c"/>
+    <path d="M36 96c2 7.6 4 9.6 11.6 11.6-7.6 2-9.6 4-11.6 11.6-2-7.6-4-9.6-11.6-11.6 7.6-2 9.6-4 11.6-11.6z" fill="#ffb1cf"/>
+    <path d="M50 60c1.3 4.8 2.6 6.1 7.4 7.4-4.8 1.3-6.1 2.6-7.4 7.4-1.3-4.8-2.6-6.1-7.4-7.4 4.8-1.3 6.1-2.6 7.4-7.4z" fill="#a9c9ff"/>
+  </g>
+</svg>

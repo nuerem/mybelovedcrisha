@@ -36,6 +36,13 @@ export default function Starfield() {
       <div className="starfield__glow starfield__glow--two" />
       <div className="starfield__glow starfield__glow--three" />
 
+      <div className="starfield__snow starfield__snow--far" />
+      <div className="starfield__snow starfield__snow--near" />
+
+      <span className="shooting-star shooting-star--a" />
+      <span className="shooting-star shooting-star--b" />
+      <span className="shooting-star shooting-star--c" />
+
       {STARS.map((s) =>
         s.big ? (
           <SparkleIcon

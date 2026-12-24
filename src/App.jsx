@@ -111,7 +111,7 @@ export default function App() {
     const timer = window.setTimeout(() => {
       timers.current.delete(timer);
       enterLetter();
-    }, 950);
+    }, 880);
     timers.current.add(timer);
   }, [leaving, playMusic, reducedMotion, enterLetter]);
 
@@ -153,7 +153,7 @@ export default function App() {
       ) : studio ? (
         <Studio letter={letter} onLetterChange={handleLetterChange} onClose={closeStudio} />
       ) : view === 'cover' ? (
-        <Cover letter={letter} leaving={leaving} onRead={handleRead} />
+        <Cover letter={letter} leaving={leaving} onRead={handleRead} onReadMusic={playMusic} />
       ) : (
         <Letter
           letter={letter}

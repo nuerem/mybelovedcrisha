@@ -4,6 +4,9 @@ export const MUSIC_VIDEO_ID = 'F16XBACTAoI';
 export const MUSIC_TITLE = 'Silent Sanctuary – 14 (Instrumental Loop)';
 export const MUSIC_SHORT_TITLE = 'Silent Sanctuary · 14';
 
+const MUSIC_VOLUME = 70;
+const START_FALLBACK_MS = 4000;
+
 let apiPromise = null;
 
 function restartFromStart(player) {
@@ -13,6 +16,22 @@ function restartFromStart(player) {
     player.playVideo();
   } catch {
     /* ignore */
+  }
+}
+
+function readPlayerState(player) {
+  try {
+    return typeof player?.getPlayerState === 'function' ? player.getPlayerState() : -1;
+  } catch {
+    return -1;
+  }
+}
+
+function readMuted(player) {
+  try {
+    return typeof player?.isMuted === 'function' ? Boolean(player.isMuted()) : false;
+  } catch {
+    return false;
   }
 }
 
@@ -40,11 +59,19 @@ function loadYouTubeApi() {
         if (window.YT && typeof window.YT.Player === 'function') finish(resolve, window.YT);
       };
 
-      const script = document.createElement('script');
-      script.src = 'https://www.youtube.com/iframe_api';
-      script.async = true;
-      script.onerror = () => finish(reject, new Error('Could not load the YouTube player.'));
-      document.head.appendChild(script);
+      // index.html already starts fetching the IFrame API in <head>; reuse that script.
+      const existing = document.querySelector('script[src*="youtube.com/iframe_api"]');
+      if (existing) {
+        existing.addEventListener('error', () => finish(reject, new Error('Could not load the YouTube player.')), {
+          once: true,
+        });
+      } else {
+        const script = document.createElement('script');
+        script.src = 'https://www.youtube.com/iframe_api';
+        script.async = true;
+        script.onerror = () => finish(reject, new Error('Could not load the YouTube player.'));
+        document.head.appendChild(script);
+      }
 
       window.setTimeout(() => {
         if (window.YT && typeof window.YT.Player === 'function') finish(resolve, window.YT);
@@ -60,13 +87,20 @@ function loadYouTubeApi() {
 
 /**
  * Background music via the official YouTube IFrame Player API.
- * The player lives in a tiny hidden host; the visible pill toggles play/pause.
+ * The player lives in a tiny hidden host and starts warming up silently while
+ * the cover is on screen, so the song is already buffered and unmutes the
+ * instant "Read the letter" is tapped. The visible pill toggles play/pause.
  */
 export function useMusic() {
   const hostRef = useRef(null);
   const playerRef = useRef(null);
   const mountRef = useRef(null);
   const wantPlayRef = useRef(false);
+  const primedRef = useRef(false);
+  const primedPlayingRef = useRef(false);
+  const failedRef = useRef(false);
+  const attemptRef = useRef(0);
+  const startTimerRef = useRef(null);
   const [status, setStatus] = useState('loading'); // loading | ready | playing | buffering | paused | error
   const [error, setError] = useState(null);
 
@@ -92,20 +126,35 @@ export function useMusic() {
           modestbranding: 1,
           playsinline: 1,
           rel: 0,
+          mute: 1,
           origin: window.location.origin,
         },
         events: {
           onReady: (event) => {
             if (cancelled) return;
-            setStatus('ready');
+            const player = event.target;
+            setStatus((s) => (s === 'error' ? s : wantPlayRef.current ? 'buffering' : 'ready'));
             try {
-              event.target.setVolume(70);
+              player.setVolume(MUSIC_VOLUME);
             } catch {
               /* ignore */
             }
             if (wantPlayRef.current) {
+              // A tap happened while the player was still loading — start with sound.
               try {
-                event.target.playVideo();
+                player.unMute();
+                player.setVolume(MUSIC_VOLUME);
+                player.playVideo();
+              } catch {
+                /* ignore */
+              }
+            } else {
+              // Warm up silently: buffer the song now so playback is instant on tap.
+              primedRef.current = true;
+              primedPlayingRef.current = false;
+              try {
+                player.mute();
+                player.playVideo();
               } catch {
                 /* ignore */
               }
@@ -120,9 +169,25 @@ export function useMusic() {
             const BUFFERING = YTState.BUFFERING ?? 3;
             if (event.data === PLAYING) {
               if (wantPlayRef.current) {
-                setStatus('playing');
+                if (readMuted(event.target)) {
+                  // Autoplay policy kept it silent (e.g. the tap came in before the player was ready).
+                  // Leave it warming up muted so the next tap unmutes it instantly.
+                  wantPlayRef.current = false;
+                  primedRef.current = true;
+                  primedPlayingRef.current = true;
+                  setStatus((s) => (s === 'error' ? s : 'ready'));
+                } else {
+                  primedRef.current = false;
+                  primedPlayingRef.current = false;
+                  setStatus('playing');
+                }
+              } else if (primedRef.current) {
+                // Silent warm-up is playing: stay quietly "ready" until she taps.
+                primedPlayingRef.current = true;
+                setStatus((s) => (s === 'error' || s === 'playing' || s === 'buffering' ? s : 'ready'));
               } else {
                 // The user paused while the song was still starting — keep it paused.
+                primedPlayingRef.current = false;
                 try {
                   event.target.pauseVideo();
                 } catch {
@@ -131,45 +196,63 @@ export function useMusic() {
                 setStatus((s) => (s === 'error' ? s : 'paused'));
               }
             } else if (event.data === PAUSED) {
-              setStatus((s) => (s === 'error' ? s : 'paused'));
+              primedPlayingRef.current = false;
+              if (!wantPlayRef.current) setStatus((s) => (s === 'error' ? s : 'paused'));
             } else if (event.data === BUFFERING) {
               // Only show "on" while buffering if the user actually wants music.
               if (wantPlayRef.current) setStatus('buffering');
             } else if (event.data === ENDED) {
-              // Safety net in case the loop parameter gets ignored: start the song over.
               if (wantPlayRef.current) {
+                // Safety net in case the loop parameter gets ignored: start the song over.
                 restartFromStart(event.target);
                 window.setTimeout(() => {
                   if (cancelled || !wantPlayRef.current) return;
-                  try {
-                    if (event.target.getPlayerState?.() === ENDED) event.target.playVideo();
-                  } catch {
-                    /* ignore */
+                  if (readPlayerState(event.target) === ENDED) {
+                    try {
+                      event.target.playVideo();
+                    } catch {
+                      /* ignore */
+                    }
                   }
                 }, 350);
+              } else if (primedRef.current) {
+                // Keep the silent warm-up looping on the cover too.
+                try {
+                  event.target.mute();
+                } catch {
+                  /* ignore */
+                }
+                restartFromStart(event.target);
               }
             }
           },
           onError: (event) => {
             if (cancelled) return;
             console.warn('[music] YouTube player error', event?.data);
+            failedRef.current = true;
             wantPlayRef.current = false;
+            primedRef.current = false;
+            primedPlayingRef.current = false;
             setStatus('error');
             setError('The background music could not be loaded.');
           },
         },
       });
 
-      // Watchdog: if the player ever stops at the end while the music should be on,
-      // loop it back to the beginning.
+      // Watchdog: if the player ever stops at the end, loop it back to the beginning.
       const loopGuard = window.setInterval(() => {
-        if (cancelled || !wantPlayRef.current) return;
+        if (cancelled || readPlayerState(playerRef.current) !== 0) return;
         const player = playerRef.current;
-        if (!player || typeof player.getPlayerState !== 'function') return;
-        try {
-          if (player.getPlayerState() === 0) restartFromStart(player);
-        } catch {
-          /* ignore */
+        if (!player) return;
+        if (wantPlayRef.current) {
+          restartFromStart(player);
+        } else if (primedRef.current) {
+          try {
+            player.mute();
+          } catch {
+            /* ignore */
+          }
+          restartFromStart(player);
         }
       }, 1000);
       mount.__loopGuard = loopGuard;
@@ -180,12 +263,18 @@ export function useMusic() {
       .catch((err) => {
         if (cancelled) return;
         console.warn('[music]', err);
+        failedRef.current = true;
         setStatus('error');
         setError(err.message || 'The background music could not be loaded.');
       });
 
     return () => {
       cancelled = true;
+      attemptRef.current += 1;
+      if (startTimerRef.current) {
+        window.clearTimeout(startTimerRef.current);
+        startTimerRef.current = null;
+      }
       const player = playerRef.current;
       playerRef.current = null;
       if (player) {
@@ -208,18 +297,62 @@ export function useMusic() {
   }, []);
 
   const play = useCallback(() => {
-    wantPlayRef.current = true;
+    if (failedRef.current) return;
     const player = playerRef.current;
-    if (!player || typeof player.playVideo !== 'function') return;
-    try {
-      player.playVideo();
-    } catch {
-      /* ignore */
+    const wasWarm =
+      primedPlayingRef.current ||
+      (wantPlayRef.current && readPlayerState(player) === 1 && !readMuted(player));
+    wantPlayRef.current = true;
+    primedRef.current = false;
+    primedPlayingRef.current = false;
+    // React instantly: warm player = already on, cold player = buffering.
+    setStatus((s) => (s === 'error' ? s : wasWarm || s === 'playing' ? 'playing' : 'buffering'));
+
+    if (player) {
+      try {
+        if (typeof player.unMute === 'function') player.unMute();
+        if (typeof player.setVolume === 'function') player.setVolume(MUSIC_VOLUME);
+        if (typeof player.playVideo === 'function') player.playVideo();
+      } catch {
+        /* ignore */
+      }
     }
+
+    // If a browser's autoplay policy refused the start, fall back to "tap again"
+    // instead of leaving the pill spinning forever.
+    const attempt = ++attemptRef.current;
+    if (startTimerRef.current) window.clearTimeout(startTimerRef.current);
+    startTimerRef.current = window.setTimeout(() => {
+      startTimerRef.current = null;
+      if (attempt !== attemptRef.current || !wantPlayRef.current) return;
+      const current = playerRef.current;
+      if (!current) return;
+      const state = readPlayerState(current);
+      if (state === 3) return; // still buffering normally
+      if (state === 1 || readMuted(current)) {
+        if (readMuted(current)) {
+          // Still muted: keep it warm and let the next tap supply a fresh gesture.
+          wantPlayRef.current = false;
+          primedRef.current = true;
+          primedPlayingRef.current = state === 1;
+          setStatus((s) => (s === 'error' ? s : 'ready'));
+        }
+        return;
+      }
+      wantPlayRef.current = false;
+      setStatus((s) => (s === 'error' ? s : 'paused'));
+    }, START_FALLBACK_MS);
   }, []);
 
   const pause = useCallback(() => {
     wantPlayRef.current = false;
+    primedRef.current = false;
+    primedPlayingRef.current = false;
+    attemptRef.current += 1;
+    if (startTimerRef.current) {
+      window.clearTimeout(startTimerRef.current);
+      startTimerRef.current = null;
+    }
     // Flip the pill right away so a tap during buffering always feels responsive.
     setStatus((s) => (s === 'error' ? s : 'paused'));
     const player = playerRef.current;

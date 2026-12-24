@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { sticker } from '../lib/assets.js';
+import { asset, sticker } from '../lib/assets.js';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion.js';
 import { ArrowLeftIcon, HeartIcon, PencilIcon, SparkleIcon } from './Icons.jsx';
 
@@ -106,9 +106,28 @@ export default function Letter({ letter, stats, onReplay, onHeart, onOpenStudio 
           <img className="sticker stage-sticker stage-sticker--heart" src={sticker('heart')} alt="" draggable="false" />
           <img className="sticker stage-sticker stage-sticker--sparkle-a" src={sticker('sparkle')} alt="" draggable="false" />
           <img className="sticker stage-sticker stage-sticker--sparkle-b" src={sticker('sparkle')} alt="" draggable="false" />
+          <img className="sticker stage-sticker stage-sticker--snowglobe" src={sticker('snowglobe')} alt="" draggable="false" />
+          <img className="sticker stage-sticker stage-sticker--snowman" src={sticker('snowman')} alt="" draggable="false" />
         </div>
 
-        <article className={paperClass} aria-label={`A letter for ${letter.recipient}`}>
+        <article
+          className={paperClass}
+          aria-label={`A letter for ${letter.recipient}`}
+          style={{
+            '--paper-grain': `url("${asset('textures/paper-grain.svg')}")`,
+            '--paper-mottle': `url("${asset('textures/paper-mottle.svg')}")`,
+            '--paper-corner': `url("${asset('textures/paper-corner.svg')}")`,
+          }}
+        >
+          <div className="paper__sheet" aria-hidden="true">
+            <span className="paper__frame">
+              <i className="paper__corner paper__corner--tl" />
+              <i className="paper__corner paper__corner--tr" />
+              <i className="paper__corner paper__corner--br" />
+              <i className="paper__corner paper__corner--bl" />
+            </span>
+          </div>
+
           <span className="paper__tape paper__tape--top" aria-hidden="true" />
           <span className="paper__tape paper__tape--corner" aria-hidden="true" />
           <img className="paper__clip" src={sticker('paperclip')} alt="" aria-hidden="true" draggable="false" />
@@ -144,7 +163,7 @@ export default function Letter({ letter, stats, onReplay, onHeart, onOpenStudio 
 
           <div className="paper__inner">
             {letter.eyebrow ? (
-              <p className="letter-eyebrow reveal" style={{ '--delay': '220ms' }}>
+              <p className="letter-eyebrow reveal" style={{ '--delay': '160ms' }}>
                 <SparkleIcon className="letter-eyebrow__spark" />
                 <span>{letter.eyebrow}</span>
                 <SparkleIcon className="letter-eyebrow__spark" />
@@ -168,22 +187,22 @@ export default function Letter({ letter, stats, onReplay, onHeart, onOpenStudio 
             </svg>
 
             {letter.date ? (
-              <p className="letter-date reveal" style={{ '--delay': '2300ms' }}>
+              <p className="letter-date reveal" style={{ '--delay': '1840ms' }}>
                 {letter.date}
               </p>
             ) : null}
 
             <div className="letter-body">
               {letter.kicker ? (
-                <p className="letter-kicker reveal" style={{ '--delay': '2450ms' }}>
+                <p className="letter-kicker reveal" style={{ '--delay': '1980ms' }}>
                   {letter.kicker}
                 </p>
               ) : null}
               {paragraphs.map((text, index) => (
                 <p
                   key={index}
-                  className="letter-p reveal"
-                  style={{ '--delay': `${2600 + index * 190}ms` }}
+                  className={`letter-p reveal${index === 0 ? ' letter-p--first' : ''}`}
+                  style={{ '--delay': `${2120 + index * 130}ms` }}
                 >
                   {text}
                 </p>
@@ -191,14 +210,14 @@ export default function Letter({ letter, stats, onReplay, onHeart, onOpenStudio 
             </div>
 
             {(letter.closing || letter.signature) && (
-              <div className="letter-signoff reveal" style={{ '--delay': `${2700 + paragraphs.length * 190}ms` }}>
+              <div className="letter-signoff reveal" style={{ '--delay': `${2220 + paragraphs.length * 130}ms` }}>
                 {letter.closing ? <p className="letter-closing">{letter.closing}</p> : null}
                 {letter.signature ? <p className="letter-signature">{letter.signature}</p> : null}
               </div>
             )}
 
             {letter.ps ? (
-              <aside className="letter-ps reveal" style={{ '--delay': `${2950 + paragraphs.length * 190}ms` }}>
+              <aside className="letter-ps reveal" style={{ '--delay': `${2500 + paragraphs.length * 130}ms` }}>
                 <span className="letter-ps__tape" aria-hidden="true" />
                 <p>{letter.ps}</p>
               </aside>
@@ -207,6 +226,20 @@ export default function Letter({ letter, stats, onReplay, onHeart, onOpenStudio 
         </article>
 
         <section className="love-note" aria-label="Send a little love">
+          <img
+            className="sticker love-note__reindeer"
+            src={sticker('reindeer')}
+            alt=""
+            aria-hidden="true"
+            draggable="false"
+          />
+          <img
+            className="sticker love-note__cocoa"
+            src={sticker('cocoa')}
+            alt=""
+            aria-hidden="true"
+            draggable="false"
+          />
           <p className="love-note__title">did this make you smile?</p>
           <div className="love-note__row">
             <button
