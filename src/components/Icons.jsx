@@ -78,20 +78,6 @@ export function PauseIcon(props) {
   );
 }
 
-export function PencilIcon(props) {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" {...props}>
-      <path
-        d="M4.5 19.5l4.1-1 10-10a2.05 2.05 0 0 0 0-2.9l-.2-.2a2.05 2.05 0 0 0-2.9 0l-10 10-1 4.1z"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinejoin="round"
-      />
-      <path d="M13.8 7l3.2 3.2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-    </svg>
-  );
-}
-
 export function QuillIcon(props) {
   return (
     <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" {...props}>

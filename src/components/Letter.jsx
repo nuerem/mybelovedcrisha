@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { asset, sticker } from '../lib/assets.js';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion.js';
-import { ArrowLeftIcon, HeartIcon, PencilIcon, SparkleIcon } from './Icons.jsx';
+import { ArrowLeftIcon, HeartIcon, SparkleIcon } from './Icons.jsx';
 
 const BURST_CHARS = ['♡', '♥', '✧', '♡', '✦', '♡', '♥'];
 
-export default function Letter({ letter, stats, onReplay, onHeart, onOpenStudio }) {
+export default function Letter({ letter, stats, onReplay, onHeart }) {
   const reducedMotion = usePrefersReducedMotion();
   const [started, setStarted] = useState(false);
   const [bursts, setBursts] = useState([]);
@@ -277,10 +277,6 @@ export default function Letter({ letter, stats, onReplay, onHeart, onOpenStudio 
           <span>
             made with <span className="letter-footer__heart">♥</span> just for {letter.recipient}
           </span>
-          <button type="button" className="studio-link" onClick={onOpenStudio}>
-            <PencilIcon className="studio-link__icon" />
-            <span>studio</span>
-          </button>
         </footer>
       </main>
     </div>

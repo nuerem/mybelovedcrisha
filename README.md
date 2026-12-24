@@ -9,10 +9,9 @@ Live site: **https://nuerem.github.io/mybelovedcrisha/**
 ## What's inside
 
 - **Cover** — navy envelope, wax seal, stamps, floating die-cut stickers, and a **Read the letter** button.
-- **The letter** — cream paper with washi tape, a paperclip and stickers; when it opens, **Crisha** is written at the top with a left-to-right handwriting animation (a sparkle travels along with the stroke), then the rest of the letter fades in line by line.
-- **Background music** — `Silent Sanctuary - 14 (Instrumental Loop)` by flixxthaxilentone (`https://youtu.be/F16XBACTAoI`), played through the official YouTube IFrame Player API, looping quietly. Clicking **Read the letter** tries to start it right away; the pill in the corner toggles play/pause (browsers may need one tap on the pill if autoplay is blocked).
+- **The letter** — aged, fire-kissed parchment with charred edges, stains, creases and vintage corner ornaments; when it opens, **Crisha** is written at the top with a left-to-right handwriting animation (a sparkle travels along with the stroke), then the rest of the letter fades in line by line.
+- **Background music** — `Silent Sanctuary - 14 (Instrumental Loop)` by flixxthaxilentone (`https://youtu.be/F16XBACTAoI`), played through the official YouTube IFrame Player API, looping quietly. Clicking **Read the letter** starts it right away; the pill in the corner toggles play/pause.
 - **Send a little love** — a heart button with a burst of floating hearts and a counter.
-- **Studio** (`#studio`, or the tiny `studio` link in the letter footer) — edit every part of the letter: recipient name, cover headline, tiny label, envelope to/from, opening line, date, paragraphs, sign-off, signature and P.S.
 - **Stickers** — all hand-authored SVGs in `public/stickers/` with a white die-cut border; nothing is loaded from third parties except the Google Fonts and the YouTube player.
 
 Fonts (Google Fonts): **Great Vibes** (the written name + signature), **Parisienne** (headline), **Caveat** (letter body + paper notes), **Quicksand** (UI).
@@ -47,18 +46,14 @@ Other scripts:
 
 ## Editing the letter
 
-You can change the letter in three ways:
+You can change the letter in two ways:
 
-1. **With the Studio (easiest)**
-   - Open `/#studio` or click the little `studio` link in the letter footer.
-   - In local/server mode, save with the studio passphrase. The default dev passphrase is `mybeloved-crisha`; set `ADMIN_KEY` to change it in production.
-   - Changes are stored in `server/data/store.json` (git-ignored) and served to every visitor. **Reset to original** brings back `content/letter.json`.
-2. **In the seed file**
+1. **In the seed file**
    - Edit `content/letter.json`. It is bundled into the frontend build, and the API falls back to it whenever no saved override exists.
    - Paragraphs are a list of strings; `envelope.to` falls back to `recipient`, `headline` falls back to `My beloved <recipient>`, and `date`, `ps`, `signature` may be empty.
-3. **On GitHub Pages (static mode)**
-   - The Pages build is static (`VITE_STATIC=true`): there is no server, so the Studio works as a **private preview on your device** (stored in `localStorage`).
-   - Use **Copy JSON** / **Download letter.json** in the Studio, then paste the JSON into `content/letter.json` (or send it over) and push to `main` to publish it for everyone.
+   - Push to `main` to publish the change on GitHub Pages.
+2. **On GitHub Pages (static mode)**
+   - The Pages build is static (`VITE_STATIC=true`): there is no server, and the bundled `content/letter.json` is shown to every visitor.
    - Hearts and opens on the Pages site are counted in each visitor's browser (`localStorage`) — no analytics, no tracking.
 
 ### Letter fields
@@ -75,7 +70,7 @@ You can change the letter in three ways:
 | `closing` / `signature` | Sign-off and cursive signature. |
 | `ps` | Optional sticky-note postscript. |
 
-Validation lives in `shared/letter.js` and is used by both the API and the Studio.
+Validation lives in `shared/letter.js` and is used by the API.
 
 ---
 
@@ -90,11 +85,11 @@ mybelovedcrisha/
 │   ├── app.js                 # Routes + static serving
 │   └── store.js               # Tiny JSON-file store with serialized writes
 ├── src/
-│   ├── App.jsx                # View flow, music, studio hash routing, toast
-│   ├── components/            # Cover, Letter, Studio, Starfield, MusicDock, Icons
+│   ├── App.jsx                # View flow, music, toast
+│   ├── components/            # Cover, Letter, Starfield, MusicDock, Icons
 │   ├── hooks/                 # useMusic (YouTube IFrame API), reduced-motion hook
 │   ├── lib/                   # api.js (server/static dual mode), assets.js
-│   └── styles/                # base.css, cover.css, letter.css, studio.css
+│   └── styles/                # base.css, cover.css, letter.css
 ├── public/stickers/*.svg      # Hand-drawn kawaii stickers + favicon
 ├── tests/                     # node:test suites (API + validation)
 └── .github/workflows/         # tests.yml + pages.yml

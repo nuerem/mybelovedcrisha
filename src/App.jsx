@@ -1,16 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Cover from './components/Cover.jsx';
 import Letter from './components/Letter.jsx';
-import Studio from './components/Studio.jsx';
 import Starfield from './components/Starfield.jsx';
 import MusicDock from './components/MusicDock.jsx';
 import { HeartIcon } from './components/Icons.jsx';
 import { fetchLetter, recordOpen, sendHeart } from './lib/api.js';
 import { useMusic } from './hooks/useMusic.js';
 import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion.js';
-
-const readStudioHash = () =>
-  typeof window !== 'undefined' && /^#\/?studio\/?$/i.test(window.location.hash);
 
 export default function App() {
   const reducedMotion = usePrefersReducedMotion();
@@ -22,7 +18,6 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [view, setView] = useState('cover');
   const [leaving, setLeaving] = useState(false);
-  const [studio, setStudio] = useState(readStudioHash);
   const [toast, setToast] = useState(null);
 
   const toastTimer = useRef(null);
@@ -62,26 +57,6 @@ export default function App() {
   useEffect(() => {
     if (letter?.recipient) document.title = `for ${letter.recipient} ♡`;
   }, [letter?.recipient]);
-
-  useEffect(() => {
-    const onHash = () => setStudio(readStudioHash());
-    window.addEventListener('hashchange', onHash);
-    return () => window.removeEventListener('hashchange', onHash);
-  }, []);
-
-  const openStudio = useCallback(() => {
-    if (!readStudioHash()) window.location.hash = 'studio';
-    setStudio(true);
-    window.scrollTo({ top: 0 });
-  }, []);
-
-  const closeStudio = useCallback(() => {
-    if (readStudioHash()) {
-      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
-    }
-    setStudio(false);
-    window.scrollTo({ top: 0 });
-  }, []);
 
   const enterLetter = useCallback(() => {
     setView('letter');
@@ -132,16 +107,12 @@ export default function App() {
     }
   }, [showToast]);
 
-  const handleLetterChange = useCallback((nextLetter) => {
-    setLetter(nextLetter);
-  }, []);
-
   const ready = !loading && Boolean(letter);
 
   return (
     <>
       <Starfield />
-      <MusicDock music={music} hidden={!ready || studio} />
+      <MusicDock music={music} hidden={!ready} />
 
       {!ready ? (
         <div className="splash" role="status" aria-live="polite">
@@ -150,18 +121,10 @@ export default function App() {
           </div>
           <p>untying the ribbon…</p>
         </div>
-      ) : studio ? (
-        <Studio letter={letter} onLetterChange={handleLetterChange} onClose={closeStudio} />
       ) : view === 'cover' ? (
         <Cover letter={letter} leaving={leaving} onRead={handleRead} onReadMusic={playMusic} />
       ) : (
-        <Letter
-          letter={letter}
-          stats={stats}
-          onReplay={handleReplay}
-          onHeart={handleHeart}
-          onOpenStudio={openStudio}
-        />
+        <Letter letter={letter} stats={stats} onReplay={handleReplay} onHeart={handleHeart} />
       )}
 
       <div className={`toast${toast ? ' is-visible' : ''}`} role="status" aria-live="polite">

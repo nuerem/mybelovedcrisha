@@ -1,17 +1,15 @@
 import bundledLetter from '../../content/letter.json';
-import { validateLetter } from '../../shared/letter.js';
 
 /**
  * Two ways to run this app:
  *  - Server mode (default; `pnpm dev` / `pnpm start`): letter + hearts talk to the Express API.
  *  - Static mode (GitHub Pages build, VITE_STATIC=true): the bundled letter is shown and
- *    hearts / studio drafts are kept in this browser's localStorage.
+ *    hearts are kept in this browser's localStorage.
  */
 export const STATIC_MODE = import.meta.env.VITE_STATIC === 'true';
 const API_BASE = (import.meta.env.VITE_API_BASE || '').replace(/\/+$/, '');
 
 const STATS_KEY = 'mbc:stats:v1';
-const DRAFT_KEY = 'mbc:draft:v1';
 
 const emptyStats = () => ({ hearts: 0, opens: 0, firstOpenedAt: null, lastHeartAt: null });
 
@@ -33,14 +31,6 @@ function writeJSON(key, value) {
   }
 }
 
-function removeKey(key) {
-  try {
-    window.localStorage.removeItem(key);
-  } catch {
-    /* private mode / storage disabled — ignore */
-  }
-}
-
 function cleanStats(raw) {
   const base = emptyStats();
   if (!raw || typeof raw !== 'object') return base;
@@ -54,13 +44,6 @@ function cleanStats(raw) {
 
 function readLocalStats() {
   return cleanStats(readJSON(STATS_KEY, null));
-}
-
-function readDraft() {
-  const raw = readJSON(DRAFT_KEY, null);
-  if (!raw) return null;
-  const result = validateLetter(raw);
-  return result.ok ? result.value : null;
 }
 
 async function apiFetch(path, options = {}) {
@@ -90,9 +73,8 @@ export async function fetchLetter() {
     return { letter: bundledLetter, stats: emptyStats(), mode: 'offline' };
   }
 
-  const draft = readDraft();
   return {
-    letter: draft || bundledLetter,
+    letter: bundledLetter,
     stats: readLocalStats(),
     mode: 'static',
   };
@@ -130,59 +112,4 @@ export async function sendHeart() {
   stats.lastHeartAt = new Date().toISOString();
   writeJSON(STATS_KEY, stats);
   return { stats };
-}
-
-/**
- * @param {object} input raw editor state
- * @param {string} passphrase studio passphrase (only needed in server mode)
- */
-export async function saveLetter(input, passphrase = '') {
-  const result = validateLetter(input);
-  if (!result.ok) return { ok: false, errors: result.errors };
-
-  if (STATIC_MODE) {
-    writeJSON(DRAFT_KEY, result.value);
-    return { ok: true, letter: result.value, local: true };
-  }
-
-  try {
-    const { res, data } = await apiFetch('/api/letter', {
-      method: 'PUT',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-admin-key': passphrase,
-      },
-      body: JSON.stringify(result.value),
-    });
-    if (res.ok && data?.letter) return { ok: true, letter: data.letter, local: false };
-    return { ok: false, errors: data?.errors || [data?.error || 'Could not save the letter.'] };
-  } catch {
-    return { ok: false, errors: ['Could not reach the server. Is it running?'] };
-  }
-}
-
-export async function resetLetter(passphrase = '') {
-  if (STATIC_MODE) {
-    removeKey(DRAFT_KEY);
-    const { letter } = await fetchLetter();
-    return { ok: true, letter, local: true };
-  }
-  try {
-    const { res, data } = await apiFetch('/api/letter', {
-      method: 'DELETE',
-      headers: { 'x-admin-key': passphrase },
-    });
-    if (res.ok && data?.letter) return { ok: true, letter: data.letter, local: false };
-    return { ok: false, errors: [data?.error || 'Could not reset the letter.'] };
-  } catch {
-    return { ok: false, errors: ['Could not reach the server. Is it running?'] };
-  }
-}
-
-export function hasLocalDraft() {
-  return Boolean(readJSON(DRAFT_KEY, null));
-}
-
-export function draftToJSON(letter) {
-  return JSON.stringify(letter, null, 2);
 }
